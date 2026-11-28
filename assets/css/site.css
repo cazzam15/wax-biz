@@ -90,3 +90,8 @@
 @media(min-width:769px) and (max-width:1240px){nav .nav-links{gap:1.3rem}nav .nav-links a,nav .nav-sub-toggle{font-size:.7rem;letter-spacing:.1em}}
 @media(min-width:769px) and (max-width:960px){nav{padding-left:1.5rem!important;padding-right:1.5rem!important}nav .nav-links{gap:.9rem}.nav-logo{font-size:1.25rem!important}}
 @media(max-width:860px){.wb-clutvi-inner{grid-template-columns:1fr;gap:2.2rem;padding:4rem 1.5rem}}
+/* Clutvi as a single quiet line */
+.wb-clutvi-quiet .wb-clutvi-inner{display:block;max-width:760px;padding:2.2rem 2rem;text-align:center}
+.wb-clutvi-quiet .wb-clutvi-text{margin:0}
+.wb-clutvi-quiet .wb-clutvi-text a{color:var(--gold-light);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){.wb-clutvi-quiet .wb-clutvi-inner{padding:2rem 1.5rem}}
