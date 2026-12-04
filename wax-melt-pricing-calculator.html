@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   /* ── Pricing calculator ── */
-  :root{--ok:#3f6b3a;--amber:#8a5a00;--amber-bg:#fbf1dc;--seg-wax:#b8943a;--seg-oil:#d6b56a;--seg-dye:#e6cf98;--seg-pack:#7a6545;--seg-other:#a8957a;--seg-fees:#4a3d2c;--seg-disc:#cfc3ae;--seg-profit:#3f6b3a}
+  :root{--ok:#3f6b3a;--amber:#8a5a00;--amber-bg:#fbf1dc;--seg-wax:#b8943a;--seg-oil:#d6b56a;--seg-dye:#e6cf98;--seg-pack:#7a6545;--seg-other:#a8957a;--seg-fees:#4a3d2c;--seg-disc:#cfc3ae;--seg-profit:#3f6b3a;--seg-time:#c9a27a}
   .calc fieldset.group{border:none;border-top:1px solid var(--border);padding-top:1.4rem;margin-top:1.6rem}
   .calc fieldset.group:first-of-type{border-top:none;padding-top:0;margin-top:0}
   .calc fieldset.group>legend{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:400;color:var(--cream);padding:0;margin-bottom:1rem;float:left;width:100%}
@@ -359,6 +359,17 @@
         <input type="number" id="pc-batches" inputmode="decimal" min="0" step="any" value="10" aria-describedby="pc-batches-error">
         <p class="field-error" id="pc-batches-error"></p>
       </div>
+      <div class="field">
+        <label for="pc-minutes">Your time per batch, minutes <span class="opt">(optional)</span></label>
+        <input type="number" id="pc-minutes" inputmode="decimal" min="0" step="any" value="" aria-describedby="pc-minutes-hint pc-minutes-error">
+        <p class="field-hint" id="pc-minutes-hint">Fill in this and your hourly rate to see profit after paying yourself.</p>
+        <p class="field-error" id="pc-minutes-error"></p>
+      </div>
+      <div class="field">
+        <label for="pc-rate">Your hourly rate <span class="opt">(optional)</span></label>
+        <div class="money"><span aria-hidden="true">£</span><input type="number" id="pc-rate" inputmode="decimal" min="0" step="0.01" value="" aria-describedby="pc-rate-error"></div>
+        <p class="field-error" id="pc-rate-error"></p>
+      </div>
     </div>
   </fieldset>
 
@@ -367,7 +378,7 @@
   </div>
 
   <div class="results" id="pc-results">
-    <span class="results-label">Profit per unit</span>
+    <span class="results-label" id="pc-out-profit-label">Profit before paying yourself</span>
     <p class="results-main" id="pc-out-profit">£0.00</p>
     <p class="results-sub" id="pc-out-margin">—</p>
     <dl class="results-grid wide">
@@ -396,8 +407,8 @@
 
 <h2>How to price <em>wax melts</em></h2>
 <p>Start with cost-plus pricing: add up everything that goes into one unit, then add your profit on top. That means the wax and fragrance oil in it, its share of the dye, the clamshell or pot, the label and anything else that leaves with the order. Most new makers count the wax and oil and forget the rest, and packaging alone can cost more than the wax inside it.</p>
-<p>Margin and markup are not the same. Margin is profit as a share of the selling price; markup is profit as a share of cost. A melt that costs £2 and sells for £4 has a 50% margin but a 100% markup. Aim for a margin of at least 50% on retail sales, as it leaves room for discounts, wasted batches and your own time, none of which this calculator counts.</p>
-<p>Fees come off the price before you see any profit. On Etsy, transaction, payment and listing fees take around 15% of a £4.50 melt, and that rises as the price falls because the fixed 20p charges weigh more. A craft fair has no sales fees, but a £30 stall fee spread over 40 sales is still 75p a unit. Always compare channels on profit per unit, not on price.</p>
+<p>Margin and markup are not the same. Margin is profit as a share of the selling price; markup is profit as a share of cost. A melt that costs £2 and sells for £4 has a 50% margin but a 100% markup. Aim for a margin of at least 50% on retail sales, as it leaves room for discounts and wasted batches, which this calculator doesn't count. To count your own time, add your minutes per batch and an hourly rate.</p>
+<p>Fees come off the price before you see any profit. With the example Etsy fees above, about 87p of a £4.50 sale goes on fees, and that share rises as the price falls because the fixed 20p charges weigh more. A craft fair has no sales fees, but a £30 stall fee spread over 40 sales is still 75p a unit. Always compare channels on profit per unit, not on price.</p>
 <p>Wholesale buyers usually expect about 50% off your retail price so they can double it in their shop. Set your retail price first, then switch the channel to Wholesale and check you still make a profit. If you don't, the answer is to raise your retail price, not to offer a smaller discount.</p>
 
 <h2>Worked <em>example</em></h2>
@@ -414,7 +425,7 @@
     <tr><td>Packaging + label + other (35p + 10p + 15p)</td><td>£0.60</td></tr>
     <tr><td><strong>Total cost per unit</strong></td><td><strong>£1.40</strong></td></tr>
     <tr><td>Etsy fees (10.5% of £4.50 + 20p + 20p)</td><td>£0.87</td></tr>
-    <tr><td><strong>Profit per unit</strong></td><td><strong>£2.22 (49.4% margin)</strong></td></tr>
+    <tr><td><strong>Profit before paying yourself</strong></td><td><strong>£2.22 (49.4% margin)</strong></td></tr>
     <tr><td>Break-even price</td><td>£2.02</td></tr>
     <tr><td>Price for a 50% margin</td><td>£4.57</td></tr>
     <tr><td>Profit per batch (× 6)</td><td>£13.34</td></tr>
@@ -422,6 +433,7 @@
   </tbody>
 </table>
 </div>
+<p>Add your time and the picture changes. At 30 minutes a batch and £12 an hour, your time costs £1.00 a melt (£6 ÷ 6), leaving about £1.22 profit each after paying yourself.</p>
 <p>The same melt sold at a craft fair for £4.00, with a £30 stall fee and 40 sales, makes £1.85 a unit (46.1% margin), so a lower price there can still earn close to the Etsy figure.</p>
 
 <h2>Frequently asked <em>questions</em></h2>
@@ -489,9 +501,11 @@
       oil: oilBatch / i.units,
       dye: dyeBatch / i.units,
       packaging: i.packaging + i.label,
-      other: i.other || 0
+      other: i.other || 0,
+      // Your time counts only when both minutes and an hourly rate are given.
+      time: i.minutes > 0 && i.hourlyRate > 0 ? i.minutes / 60 * i.hourlyRate / i.units : 0
     };
-    var cost = u.wax + u.oil + u.dye + u.packaging + u.other;
+    var cost = u.wax + u.oil + u.dye + u.packaging + u.other + u.time;
 
     var keep = 1 - (i.fees.discountPct || 0) / 100;   // share of listed price actually received
     var pct = (i.fees.pct || 0) / 100;
@@ -554,7 +568,9 @@
       'pc-fair-units': { name: 'the units sold per event', rule: 'gt0', integer: true, optional: true, channel: 'fair' },
       'pc-ws-discount': { name: 'the discount', rule: 'ge0', max: 99, channel: 'wholesale' },
       'pc-target':     { name: 'a target margin', rule: 'gt0', max: 99 },
-      'pc-batches':    { name: 'batches per month', rule: 'gt0', optional: true }
+      'pc-batches':    { name: 'batches per month', rule: 'gt0', optional: true },
+      'pc-minutes':    { name: 'your time per batch', rule: 'ge0', optional: true },
+      'pc-rate':       { name: 'your hourly rate', rule: 'ge0', optional: true }
     };
     var FIELD_IDS = Object.keys(RULES).concat(['pc-oil-unit', 'pc-channel']);
 
@@ -594,7 +610,7 @@
     }
 
     var out = {
-      profit: $('pc-out-profit'), margin: $('pc-out-margin'), cost: $('pc-out-cost'), fees: $('pc-out-fees'),
+      profitLabel: $('pc-out-profit-label'), profit: $('pc-out-profit'), margin: $('pc-out-margin'), cost: $('pc-out-cost'), fees: $('pc-out-fees'),
       breakeven: $('pc-out-breakeven'), suggested: $('pc-out-suggested'), targetLabel: $('pc-out-target-label'),
       batch: $('pc-out-batch'), month: $('pc-out-month'), warning: $('pc-warning'),
       bar: $('pc-bar'), bdBody: $('pc-bd-body'), breakdown: $('pc-breakdown'), summary: $('pc-summary')
@@ -607,6 +623,7 @@
 
     function clearResults() {
       out.profit.textContent = '—';
+      out.profitLabel.textContent = 'Profit before paying yourself';
       out.profit.classList.remove('loss');
       out.margin.textContent = 'Fix the highlighted fields to see your result.';
       [out.cost, out.fees, out.breakeven, out.suggested, out.batch, out.month].forEach(function (el) { setDd(el, null); });
@@ -622,6 +639,7 @@
         ['Colour', r.perUnit.dye, 'var(--seg-dye)'],
         ['Packaging & labels', r.perUnit.packaging, 'var(--seg-pack)'],
         ['Other', r.perUnit.other, 'var(--seg-other)'],
+        ['Your time', r.perUnit.time, 'var(--seg-time)'],
         ['Fees', r.fees, 'var(--seg-fees)']
       ];
       if (channel === 'wholesale') rows.push(['Wholesale discount', r.discount, 'var(--seg-disc)']);
@@ -675,8 +693,11 @@
         loadPct: v['pc-load'], dyeBatch: v['pc-dye'], units: v['pc-units'],
         packaging: v['pc-pack'], label: v['pc-label'], other: v['pc-other'],
         price: v['pc-price'], fees: channelFees(channel, v),
-        targetMarginPct: v['pc-target'], batchesPerMonth: v['pc-batches']
+        targetMarginPct: v['pc-target'], batchesPerMonth: v['pc-batches'],
+        minutes: v['pc-minutes'], hourlyRate: v['pc-rate']
       });
+      var paid = r.perUnit.time > 0;
+      $('pc-out-profit-label').textContent = paid ? 'Profit after paying yourself' : 'Profit before paying yourself';
 
       out.profit.textContent = money(r.profit);
       out.profit.classList.toggle('loss', r.profit < 0);
@@ -710,7 +731,7 @@
       }
 
       renderBreakdown(r, channel);
-      out.summary.textContent = 'Profit ' + money(r.profit) + ' per unit, ' + (r.margin === null ? '' : pct(r.margin) + ' margin. ') +
+      out.summary.textContent = (paid ? 'Profit after paying yourself ' : 'Profit before paying yourself ') + money(r.profit) + ' per unit, ' + (r.margin === null ? '' : pct(r.margin) + ' margin. ') +
         'Cost ' + money(r.cost) + ', fees ' + money(r.fees) + '.';
     }
 
