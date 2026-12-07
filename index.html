@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,756 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Wax Biz — UK candle &amp; wax melt supplies directory">
 <meta name="twitter:image" content="https://thewaxbiz.co.uk/og-image.png">
-<link rel="preload" href="assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<style>
-  :root {
-    --bg: #faf6ef;
-    --bg2: #f4ede0;
-    --bg3: #efe6d6;
-    --card: #ffffff;
-    --card-hover: #fbf6ee;
-    --gold: #b8943a;
-    --gold-light: #9a7a2c;
-    --gold-dim: #c2a45a;
-    --cream: #2a2218;
-    --cream-dim: #6b5f4d;
-    --text: #3a3027;
-    --text-dim: #756954;
-    --border: rgba(184,148,58,0.4);
-    --border-strong: rgba(184,148,58,0.6);
-    --shadow: 0 8px 30px rgba(60,48,30,0.12);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Jost', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-    overflow-x: hidden;
-    cursor: default;
-  }
-
-  /* Grain overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.5;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.2rem 3rem;
-    background: rgba(250,246,239,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--gold-light);
-    letter-spacing: 0.08em;
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--cream-dim);
-    text-decoration: none;
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    transition: color 0.3s;
-  }
-
-  .nav-links a:hover { color: var(--gold-light); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 6rem 2rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 70% 50% at 50% 60%, rgba(201,168,76,0.07) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 30% at 20% 80%, rgba(180,100,40,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 30% at 80% 20%, rgba(180,100,40,0.04) 0%, transparent 60%);
-  }
-
-  .hero-ornament {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 2rem;
-    opacity: 0;
-    animation: fadeUp 0.8s ease 0.2s forwards;
-  }
-
-  .hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3rem, 8vw, 6.5rem);
-    font-weight: 300;
-    line-height: 1.05;
-    color: var(--cream);
-    letter-spacing: -0.01em;
-    margin-bottom: 1rem;
-    opacity: 0;
-    animation: fadeUp 0.9s ease 0.35s forwards;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--gold-light);
-  }
-
-  .hero-sub {
-    font-size: 1rem;
-    color: var(--cream-dim);
-    max-width: 520px;
-    margin: 1.5rem auto 3rem;
-    line-height: 1.8;
-    opacity: 0;
-    animation: fadeUp 0.9s ease 0.5s forwards;
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    opacity: 0;
-    animation: fadeUp 0.9s ease 0.65s forwards;
-  }
-
-  .btn-primary {
-    background: var(--gold);
-    color:#2a2218;
-    padding: 0.85rem 2.2rem;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
-  }
-
-  .btn-primary:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-  }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--gold);
-    padding: 0.85rem 2.2rem;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--border-strong);
-    cursor: pointer;
-    transition: border-color 0.3s, color 0.3s, transform 0.2s;
-  }
-
-  .btn-outline:hover {
-    border-color: var(--gold);
-    color: var(--gold-light);
-    transform: translateY(-2px);
-  }
-
-  .hero-scroll {
-    position: absolute;
-    bottom: 2.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    animation: fadeUp 1s ease 1s forwards;
-  }
-
-  .hero-scroll span {
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .scroll-line {
-    width: 1px;
-    height: 40px;
-    background: linear-gradient(to bottom, var(--gold-dim), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-
-  /* ── SECTION WRAPPER ── */
-  .section {
-    padding: 6rem 2rem;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
-  .section-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1rem;
-    display: block;
-  }
-
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 300;
-    color: var(--cream);
-    line-height: 1.15;
-  }
-
-  .section-title em {
-    font-style: italic;
-    color: var(--gold-light);
-  }
-
-  .section-divider {
-    width: 60px;
-    height: 1px;
-    background: var(--gold-dim);
-    margin: 1.5rem auto 0;
-  }
-
-  /* ── FILTER BAR ── */
-  .filter-note { text-align: center; font-size: 0.9rem; margin: -0.5rem 0 1.5rem; opacity: 0.85; }
-  .filter-note a { text-decoration: underline; }
-  .filter-bar {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 3.5rem;
-  }
-
-  .filter-btn {
-    background: transparent;
-    color: var(--cream-dim);
-    border: 1px solid var(--border);
-    padding: 0.5rem 1.4rem;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .filter-btn:hover,
-  .filter-btn.active {
-    background: var(--gold);
-    color:#2a2218;
-    border-color: var(--gold);
-  }
-
-  /* ── RETAILER GRID ── */
-  .retailer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .retailer-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.4s, background 0.4s, transform 0.3s;
-    text-decoration: none;
-    display: block;
-  }
-
-  .retailer-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-
-  .retailer-card:hover {
-    border-color: var(--border-strong);
-    background: var(--card-hover);
-    transform: translateY(-4px);
-  }
-
-  .retailer-card:hover::before { opacity: 1; }
-
-  .card-tag-row {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.2rem;
-  }
-
-  .tag {
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    border: 1px solid var(--gold-dim);
-    padding: 0.2rem 0.6rem;
-  }
-
-  .card-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 0.6rem;
-    line-height: 1.2;
-  }
-
-  .card-desc {
-    font-size: 0.85rem;
-    color: var(--cream-dim);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-
-  .card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .card-url {
-    font-size: 0.7rem;
-    color: var(--text-dim);
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 200px;
-  }
-
-  .card-arrow {
-    color: var(--gold);
-    font-size: 1rem;
-    transition: transform 0.3s;
-  }
-
-  .retailer-card:hover .card-arrow { transform: translateX(4px); }
-
-  .card-badge {
-    position: absolute;
-    top: 1.2rem;
-    right: 1.2rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    background: rgba(201,168,76,0.15);
-    color: var(--gold);
-    padding: 0.2rem 0.5rem;
-    border: 1px solid var(--gold-dim);
-  }
-
-  /* ── FULL-WIDTH DIVIDER ── */
-  .full-divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
-  }
-
-  /* ── GUIDES SECTION ── */
-  .guides-bg {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .guides-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .guide-card {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-
-  .guide-card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-3px);
-  }
-
-  .guide-icon {
-    font-size: 1.8rem;
-    margin-bottom: 1.2rem;
-    display: block;
-  }
-
-  .guide-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.25rem;
-    color: var(--cream);
-    margin-bottom: 0.75rem;
-    font-weight: 400;
-  }
-
-  .guide-text {
-    font-size: 0.83rem;
-    color: var(--cream-dim);
-    line-height: 1.75;
-  }
-
-  .guide-read {
-    display: inline-block;
-    margin-top: 1.2rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px solid var(--gold-dim);
-    padding-bottom: 0.1rem;
-    transition: color 0.3s, border-color 0.3s;
-  }
-
-  .guide-read:hover {
-    color: var(--gold-light);
-    border-color: var(--gold-light);
-  }
-
-  /* ── TIPS STRIP ── */
-  .tips-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 0;
-    border: 1px solid var(--border);
-    margin-top: 5rem;
-    overflow: hidden;
-  }
-
-  .tip-item {
-    padding: 2rem 1.8rem;
-    border-right: 1px solid var(--border);
-    position: relative;
-  }
-
-  .tip-item:last-child { border-right: none; }
-
-  .tip-num {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    color: var(--gold-dim);
-    opacity: 0.5;
-    line-height: 1;
-    margin-bottom: 0.8rem;
-  }
-
-  .tip-title {
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--cream);
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-
-  .tip-text {
-    font-size: 0.8rem;
-    color: var(--cream-dim);
-    line-height: 1.65;
-  }
-
-  /* ── AMAZON SECTION ── */
-  .amazon-section {
-    padding: 6rem 2rem;
-    max-width: 1280px;
-    margin: 0 auto;
-  }
-
-  .amazon-notice {
-    background: rgba(201,168,76,0.07);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--gold);
-    padding: 1rem 1.5rem;
-    margin-bottom: 3rem;
-    font-size: 0.78rem;
-    color: var(--cream-dim);
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .amazon-notice strong { color: var(--gold); }
-
-  .amazon-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .amazon-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.3s;
-    text-decoration: none;
-    display: block;
-  }
-
-  .amazon-card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-4px);
-  }
-
-  .amazon-img-wrap {
-    background: var(--bg3);
-    height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .amazon-img-placeholder {
-    font-size: 2.5rem;
-    opacity: 0.4;
-  }
-
-  .amazon-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-  }
-
-  .amazon-card-body {
-    padding: 1.4rem;
-  }
-
-  .amazon-card-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.1rem;
-    color: var(--cream);
-    margin-bottom: 0.4rem;
-    font-weight: 400;
-    line-height: 1.3;
-  }
-
-  .amazon-card-type {
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.6rem;
-  }
-
-  .amazon-card-desc {
-    font-size: 0.78rem;
-    color: var(--cream-dim);
-    line-height: 1.65;
-    margin-bottom: 1rem;
-  }
-
-  .amazon-cta {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 500;
-    transition: gap 0.3s;
-  }
-
-  .amazon-card:hover .amazon-cta { gap: 0.75rem; }
-
-  .affiliate-edit-bar {
-    background: var(--bg3);
-    border: 1px dashed var(--gold-dim);
-    padding: 1.5rem 2rem;
-    margin-bottom: 2rem;
-    text-align: center;
-  }
-
-  .affiliate-edit-bar p {
-    font-size: 0.8rem;
-    color: var(--cream-dim);
-    margin-bottom: 0.75rem;
-  }
-
-  .affiliate-edit-bar code {
-    background: rgba(201,168,76,0.1);
-    color: var(--gold);
-    padding: 0.2rem 0.5rem;
-    font-size: 0.75rem;
-    font-family: 'Courier New', monospace;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--bg2);
-    border-top: 1px solid var(--border);
-    padding: 4rem 2rem 2.5rem;
-  }
-
-  .footer-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 3rem;
-    margin-bottom: 3rem;
-  }
-
-  .footer-brand-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    color: var(--gold-light);
-    margin-bottom: 0.75rem;
-  }
-
-  .footer-brand-desc {
-    font-size: 0.82rem;
-    color: var(--text-dim);
-    line-height: 1.75;
-    max-width: 300px;
-  }
-
-  .footer-col-title {
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.2rem;
-  }
-
-  .footer-links {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .footer-links a {
-    font-size: 0.83rem;
-    color: var(--text-dim);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-
-  .footer-links a:hover { color: var(--gold-light); }
-
-  .footer-bottom {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .footer-copy {
-    font-size: 0.72rem;
-    color: var(--text-dim);
-  }
-
-  .footer-affiliate-note {
-    font-size: 0.68rem;
-    color: var(--text-dim);
-    max-width: 500px;
-    text-align: right;
-    line-height: 1.6;
-  }
-
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.3; }
-  }
-
-  /* ── HIDDEN CLASS FOR FILTER ── */
-  .retailer-card.hidden { display: none; }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-affiliate-note { text-align: left; }
-    .tips-strip { grid-template-columns: 1fr 1fr; }
-    .tip-item { border-bottom: 1px solid var(--border); }
-  }
-</style>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="preload" href="assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sheet.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -791,7 +43,7 @@
         "height": 180
       },
       "image": "https://thewaxbiz.co.uk/og-image.png",
-      "description": "A curated UK directory of trusted candle and wax melt suppliers, plus free maker guides."
+      "description": "A UK directory of candle and wax melt suppliers, with wax price comparisons, free calculators and guides for makers."
     },
     {
       "@type": "WebSite",
@@ -809,381 +61,223 @@
 </script>
 </head>
 <body>
-
-<!-- ── NAV ── -->
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<nav aria-label="Main">
   <a href="index.html" class="nav-logo">The Wax Biz</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="site-nav">
-    <li><a href="#retailers">Retailers</a></li>
-    <li><a href="#guides">Buying Guides</a></li>
-    <li><a href="bath-body.html">Bath &amp; Body</a></li>
-    <li><a href="guide-safety.html#regulations">Regulations</a></li>
+    <li><a href="wax-suppliers-uk.html">Wax prices</a></li>
+    <li><a href="index.html#retailers">Suppliers</a></li>
     <li class="nav-sub-wrap">
       <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="tools-menu">Tools</button>
       <div class="nav-sub" id="tools-menu"><ul>
-        <li><a href="wax-melts-per-kg-calculator.html">Melts Per Kg Calculator</a></li>
-        <li><a href="fragrance-load-calculator.html">Fragrance Load Calculator</a></li>
-        <li><a href="wax-melt-pricing-calculator.html">Pricing Calculator</a></li>
-        <li><a href="wax-melt-batch-log.html">Batch Log</a></li>
-        <li><a href="wax-melt-clp-label-checklist.html">CLP Label Checklist</a></li>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
       </ul></div>
     </li>
+    <li><a href="index.html#guides">Guides</a></li>
     <li><a href="templates.html">Templates</a></li>
-    <li><a href="amazon-picks.html">Amazon Picks</a></li>
   </ul>
 </nav>
-
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <p class="hero-ornament">✦ The UK's curated candle supply directory ✦</p>
-  <h1>UK Wax Melt <em>Supplies</em> &amp; Maker Tools</h1>
-  <p class="hero-sub">A curated directory of the finest UK retailers for wax melts, candle making supplies, fragrance oils, and everything in between.</p>
-  <div class="hero-ctas">
-    <a href="wax-suppliers-uk.html" class="btn-primary">Compare wax suppliers</a>
-    <a href="wax-melt-pricing-calculator.html" class="btn-outline">Price my melts</a>
-    <a href="#retailers" class="btn-outline">Browse retailers</a>
-  </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
-  </div>
-</section>
-
-<!-- ── RETAILERS ── -->
-<section id="retailers">
-  <div class="section">
-    <div class="section-header">
-      <span class="section-label">UK Directory</span>
-      <h2 class="section-title">Trusted <em>Retailers</em></h2>
-      <div class="section-divider"></div>
+</header>
+<main id="main">
+<section class="sheet-hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title">What wax melt wax costs in the UK</h1>
+    <p class="stand">Price per kg for seven waxes sold for melts, in the biggest size each supplier lists. We checked every price on the supplier's own site on 1 and 4 December 2026.</p>
+    <div class="price-sheet">
+      <table>
+        <caption>Sorted by price per kg. Some suppliers show prices with VAT and some don't say; we've noted where they do. Prices change often, so check before you order.</caption>
+        <thead><tr><th scope="col">Wax and supplier</th><th scope="col">Size</th><th scope="col" class="num">Price</th><th scope="col"><span class="sr-only">Price per kg compared</span></th><th scope="col" class="num">Per kg</th><th scope="col">Note</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="wax-cell"><span class="wax">EcoSoya Melt</span><br><span class="who">Soy wax from Craftovator</span></td>
+        <td class="bag-cell">20kg<span class="price-total">£87.90</span></td>
+        <td class="total-cell num">£87.90</td>
+        <td class="barcell" aria-hidden="true"><div class="kgbar"><i style="width:68%"></i></div></td>
+        <td class="perkg-cell num"><span class="perkg">£4.40</span></td>
+        <td class="note-cell note"><span class="flag">Out of stock on 4 Dec</span></td>
+      </tr>
+      <tr>
+        <td class="wax-cell"><span class="wax">Rapeseed &amp; Coconut Wax</span><br><span class="who">Rapeseed and coconut wax from The Soapery</span></td>
+        <td class="bag-cell">20kg sack<span class="price-total">£93.95</span></td>
+        <td class="total-cell num">£93.95</td>
+        <td class="barcell" aria-hidden="true"><div class="kgbar"><i style="width:72%"></i></div></td>
+        <td class="perkg-cell num"><span class="perkg">£4.70</span></td>
+        <td class="note-cell note">Free UK mainland delivery</td>
+      </tr>
+      <tr>
+        <td class="wax-cell"><span class="wax">EcoSystem RCX Melt Blend</span><br><span class="who">Melt blend from Candle Shack</span></td>
+        <td class="bag-cell">12.5kg<span class="price-total">£60.52</span></td>
+        <td class="total-cell num">£60.52</td>
+        <td class="barcell" aria-hidden="true"><div class="kgbar"><i style="width:74%"></i></div></td>
+        <td class="perkg-cell num"><span class="perkg">£4.84</span></td>
+        <td class="note-cell note">Inc VAT</td>
+      </tr>
+      <tr>
+        <td class="wax-cell"><span class="wax">Rapeseed &amp; Coconut Melt Blend</span><br><span class="who">Rapeseed and coconut wax from Craftastik</span></td>
+        <td class="bag-cell">20kg<span class="price-total">£100.00</span></td>
+        <td class="total-cell num">£100.00</td>
+        <td class="barcell" aria-hidden="true"><div class="kgbar"><i style="width:77%"></i></div></td>
+        <td class="perkg-cell num"><span class="perkg">£5.00</span></td>
+        <td class="note-cell note"></td>
+      </tr>
+      <tr>
+        <td class="wax-cell"><span class="wax">EcoSoya Melt</span><br><span class="who">Soy wax from FizzyWhiz</span></td>
+        <td class="bag-cell">20kg<span class="price-total">£104.95</span></td>
+        <td class="total-cell num">£104.95</td>
+        <td class="barcell" aria-hidden="true"><div class="kgbar"><i style="width:81%"></i></div></td>
+        <td class="perkg-cell num"><span class="perkg">£5.25</span></td>
+        <td class="note-cell note">Inc VAT</td>
+      </tr>
+      <tr>
+        <td class="wax-cell"><span class="wax">EcoSoya Melt</span><br><span class="who">Soy wax from The Oil Store UK</span></td>
+        <td class="bag-cell">20kg<span class="price-total">£109.99</span></td>
+        <td class="total-cell num">£109.99</td>
+        <td class="barcell" aria-hidden="true"><div class="kgbar"><i style="width:85%"></i></div></td>
+        <td class="perkg-cell num"><span class="perkg">£5.50</span></td>
+        <td class="note-cell note">Inc VAT</td>
+      </tr>
+      <tr>
+        <td class="wax-cell"><span class="wax">EcoSoya Melt</span><br><span class="who">Soy wax from Kerax</span></td>
+        <td class="bag-cell">20kg<span class="price-total">£125.00</span></td>
+        <td class="total-cell num">£125.00</td>
+        <td class="barcell" aria-hidden="true"><div class="kgbar"><i style="width:96%"></i></div></td>
+        <td class="perkg-cell num"><span class="perkg">£6.25</span></td>
+        <td class="note-cell note">Minimum order six boxes</td>
+      </tr>
+        </tbody>
+      </table>
     </div>
-
-    <!-- Filter Bar -->
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All Suppliers</button>
-      <button class="filter-btn" data-filter="wax">Wax &amp; Melts</button>
-      <button class="filter-btn" data-filter="fragrance">Fragrance Oils</button>
-      <button class="filter-btn" data-filter="equipment">Equipment</button>
-      <button class="filter-btn" data-filter="soap">Soap &amp; Cosmetics</button>
-      <button class="filter-btn" data-filter="wholesale">Wholesale</button>
-    </div>
-    <p class="filter-note">Buying in bulk? <a href="wax-suppliers-uk.html">compare UK wax suppliers</a> on price per kg, minimum order and delivery.</p>
-
-    <!-- Grid -->
-    <div class="retailer-grid" id="retailerGrid">
-
-      <!-- Craftovator -->
-      <a href="https://www.craftovator.co.uk/collections/wax-melt-making" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance equipment wholesale">
-        <div class="card-badge">Popular</div>
-        <div class="card-tag-row">
-          <span class="tag">Wax Melts</span>
-          <span class="tag">Fragrance</span>
-          <span class="tag">Wholesale</span>
-        </div>
-        <div class="card-name">Craftovator</div>
-        <p class="card-desc">One of the UK's most trusted craft suppliers. A vast range of wax melt making essentials including soy wax, fragrance oils, dyes, moulds and accessories — ideal for hobbyists and small businesses alike.</p>
-        <div class="card-footer">
-          <span class="card-url">craftovator.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Candle Shack -->
-      <a href="https://candle-shack.co.uk/collections/wax-melt-supplies" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance equipment wholesale">
-        <div class="card-badge">Specialist</div>
-        <div class="card-tag-row">
-          <span class="tag">Wax Melts</span>
-          <span class="tag">Equipment</span>
-          <span class="tag">Wholesale</span>
-        </div>
-        <div class="card-name">Candle Shack</div>
-        <p class="card-desc">A leading specialist in candle and wax melt supplies. Renowned for premium soy waxes, blended waxes, exclusive fragrance oils and a comprehensive catalogue for professional makers.</p>
-        <div class="card-footer">
-          <span class="card-url">candle-shack.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Supplies for Candles -->
-      <a href="https://www.suppliesforcandles.co.uk/" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance equipment">
-        <div class="card-tag-row">
-          <span class="tag">Candles</span>
-          <span class="tag">Wax</span>
-          <span class="tag">Equipment</span>
-        </div>
-        <div class="card-name">Supplies for Candles</div>
-        <p class="card-desc">A well-established UK retailer stocking everything you need to craft professional candles and wax melts. From wicks and containers to premium waxes and liquid dyes.</p>
-        <div class="card-footer">
-          <span class="card-url">suppliesforcandles.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Blossom Oils -->
-      <a href="https://blossomoils.co.uk" target="_blank" rel="noopener" class="retailer-card" data-cats="fragrance">
-        <div class="card-tag-row">
-          <span class="tag">Fragrance Oils</span>
-          <span class="tag">Wax Melts</span>
-        </div>
-        <div class="card-name">Blossom Oils</div>
-        <p class="card-desc">Specialists in fragrance oils for wax melts and candles. A beautifully curated selection of scents, from florals to gourmands, with strong scent throw performance.</p>
-        <div class="card-footer">
-          <span class="card-url">blossomoils.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Stansfields -->
-      <a href="https://stansfields.shop" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance equipment">
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Fragrance</span>
-          <span class="tag">Equipment</span>
-        </div>
-        <div class="card-name">Stansfields</div>
-        <p class="card-desc">A UK-based supplier offering quality wax, fragrance oils and candle making equipment. A go-to shop for both beginners and experienced crafters looking for reliable supplies.</p>
-        <div class="card-footer">
-          <span class="card-url">stansfields.shop</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Craftastik -->
-      <a href="https://www.craftastik.co.uk" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance equipment">
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Fragrance</span>
-          <span class="tag">Equipment</span>
-        </div>
-        <div class="card-name">Craftastik</div>
-        <p class="card-desc">An Essex-based supplier (Grays) of soy and paraffin wax, fragrance oils, wicks, dyes, wax melt clamshells and reed diffuser supplies, selling to both hobby makers and businesses.</p>
-        <div class="card-footer">
-          <span class="card-url">craftastik.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- London Luxury Candle Supplies -->
-      <a href="https://www.luxurycandlesupplies.co.uk" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance wholesale">
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Fragrance</span>
-          <span class="tag">Packaging</span>
-        </div>
-        <div class="card-name">London Luxury Candle Supplies</div>
-        <p class="card-desc">A Derbyshire-based supplier (Ashbourne) of candle and wax melt supplies, including A27 soy melt wax from 1kg to 25kg, fragrance oils, candle jars and custom wax melt boxes, for small businesses and wholesale.</p>
-        <div class="card-footer">
-          <span class="card-url">luxurycandlesupplies.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Natural Waxes (Soyaluna) -->
-      <a href="https://www.natural-waxes.com" target="_blank" rel="noopener" class="retailer-card" data-cats="wax wholesale">
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Wholesale</span>
-        </div>
-        <div class="card-name">Natural Waxes (Soyaluna)</div>
-        <p class="card-desc">A UK company (Natural Waxes UK Ltd) selling its own Soyaluna soy wax blends, including a Blend Melt / Pillar Wax for wax melts in 800g, 4kg and 16kg bags, with free UK mainland delivery on orders over £25.</p>
-        <div class="card-footer">
-          <span class="card-url">natural-waxes.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Candle Supplies UK -->
-      <a href="https://www.candlesuppliesuk.com/" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance wholesale">
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Fragrance</span>
-          <span class="tag">Packaging</span>
-        </div>
-        <div class="card-name">Candle Supplies UK</div>
-        <p class="card-desc">A Scottish Borders supplier (St Boswells) selling Golden Wax 494 melt and tart soy wax from 500g to 22.68kg, LIQUIDyes candle dyes, fragrance oils and wax melt blister packs, with same-day UK dispatch on orders placed before 1pm.</p>
-        <div class="card-footer">
-          <span class="card-url">candlesuppliesuk.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Fizzy Whiz -->
-      <a href="https://fizzywhiz.com" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance soap">
-        <div class="card-tag-row">
-          <span class="tag">Wax Melts</span>
-          <span class="tag">Soap</span>
-          <span class="tag">Fragrance</span>
-        </div>
-        <div class="card-name">Fizzy Whiz</div>
-        <p class="card-desc">Specialising in wax melt and bath bomb supplies, Fizzy Whiz stocks fragrance oils, colourants, moulds and wax. Great for makers who want to diversify into bath and body products too.</p>
-        <div class="card-footer">
-          <span class="card-url">fizzywhiz.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Fragrance Oil Studio -->
-      <a href="https://www.fragranceoilstudio.co.uk" target="_blank" rel="noopener" class="retailer-card" data-cats="fragrance">
-        <div class="card-badge">Scent Focus</div>
-        <div class="card-tag-row">
-          <span class="tag">Fragrance Oils</span>
-          <span class="tag">Premium</span>
-        </div>
-        <div class="card-name">Fragrance Oil Studio</div>
-        <p class="card-desc">Dedicated fragrance oil specialists offering a wide selection of premium scents specifically formulated for wax melts and candles. High fragrance load oils for exceptional scent throw.</p>
-        <div class="card-footer">
-          <span class="card-url">fragranceoilstudio.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Scent Perfique -->
-      <a href="https://www.scentperfique.com" target="_blank" rel="noopener" class="retailer-card" data-cats="fragrance wax">
-        <div class="card-tag-row">
-          <span class="tag">Fragrance</span>
-          <span class="tag">Wax Melts</span>
-        </div>
-        <div class="card-name">Scent Perfique</div>
-        <p class="card-desc">A boutique-style UK fragrance supplier with a carefully chosen range of scent oils. Known for quality, consistency and excellent customer service for small batch makers.</p>
-        <div class="card-footer">
-          <span class="card-url">scentperfique.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- The Soap Kitchen -->
-      <a href="https://www.thesoapkitchen.co.uk" target="_blank" rel="noopener" class="retailer-card" data-cats="soap fragrance wax">
-        <div class="card-tag-row">
-          <span class="tag">Soap</span>
-          <span class="tag">Cosmetics</span>
-          <span class="tag">Fragrance</span>
-        </div>
-        <div class="card-name">The Soap Kitchen</div>
-        <p class="card-desc">A long-established UK supplier for soap, cosmetic and candle makers. Extensive range of fragrance oils, waxes, oils, butters and equipment — perfect for multi-craft businesses.</p>
-        <div class="card-footer">
-          <span class="card-url">thesoapkitchen.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- The Oil Store UK -->
-      <a href="https://theoilstoreuk.com" target="_blank" rel="noopener" class="retailer-card" data-cats="fragrance wax">
-        <div class="card-tag-row">
-          <span class="tag">Fragrance Oils</span>
-          <span class="tag">Wax Melts</span>
-        </div>
-        <div class="card-name">The Oil Store UK</div>
-        <p class="card-desc">Dedicated to fragrance and essential oils for wax melt and candle crafting. A straightforward, well-stocked shop with competitive prices and a wide scent range for every style.</p>
-        <div class="card-footer">
-          <span class="card-url">theoilstoreuk.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Soak Rochford -->
-      <a href="https://www.soakrochford.co.uk" target="_blank" rel="noopener" class="retailer-card" data-cats="wax fragrance soap">
-        <div class="card-tag-row">
-          <span class="tag">Wax Melts</span>
-          <span class="tag">Bath &amp; Body</span>
-          <span class="tag">Fragrance</span>
-        </div>
-        <div class="card-name">Soak Rochford</div>
-        <p class="card-desc">A UK indie supplier blending wax melt supplies with bath and body making essentials. Great for crafters looking to explore a broader range of handmade product categories.</p>
-        <div class="card-footer">
-          <span class="card-url">soakrochford.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Kerax -->
-      <a href="https://kerax.com/collections/candle-wax" target="_blank" rel="noopener" class="retailer-card" data-cats="wax wholesale">
-        <div class="card-badge">Manufacturer</div>
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Wholesale</span>
-          <span class="tag">Bulk</span>
-        </div>
-        <div class="card-name">Kerax</div>
-        <p class="card-desc">One of the UK's leading wax manufacturers, making soy, rapeseed, coconut, olive, paraffin and hybrid waxes. Many UK retailers stock Kerax blends. Buying direct means 20kg boxes up to full pallets, with a minimum of six boxes, so it suits larger production volumes.</p>
-        <div class="card-footer">
-          <span class="card-url">kerax.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- NI Candle Supplies -->
-      <a href="https://www.nicandlesupplies.com/" target="_blank" rel="noopener" class="retailer-card" data-cats="fragrance equipment">
-        <div class="card-tag-row">
-          <span class="tag">Fragrance</span>
-          <span class="tag">Kits</span>
-        </div>
-        <div class="card-name">NI Candle Supplies</div>
-        <p class="card-desc">A Northern Ireland–based supplier of fragrance oils, candle kits and ready-made candles, with a bundles and wholesale range and a CLP information page.</p>
-        <div class="card-footer">
-          <span class="card-url">nicandlesupplies.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Fragrance Oils Direct -->
-      <a href="https://www.fragranceoilsdirect.co.uk" target="_blank" rel="noopener" class="retailer-card" data-cats="fragrance">
-        <div class="card-tag-row">
-          <span class="tag">Fragrance Oils</span>
-          <span class="tag">IFRA Statements</span>
-        </div>
-        <div class="card-name">Fragrance Oils Direct</div>
-        <p class="card-desc">A UK online wholesale supplier of fragrance oils. It says every oil has an allergen report, IFRA statement, SDS and CLP information available.</p>
-        <div class="card-footer">
-          <span class="card-url">fragranceoilsdirect.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- The Soapery -->
-      <a href="https://www.thesoapery.co.uk/collections/candle-making-supplies" target="_blank" rel="noopener" class="retailer-card" data-cats="wax soap fragrance">
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Soap</span>
-          <span class="tag">Free UK Shipping</span>
-        </div>
-        <div class="card-name">The Soapery</div>
-        <p class="card-desc">A well-priced UK supplier of rapeseed-coconut and soy waxes offering free UK shipping — popular with small-batch makers watching their margins. Also stocks soap-making bases, carrier oils, fragrance oils and colourants.</p>
-        <div class="card-footer">
-          <span class="card-url">thesoapery.co.uk</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
-      <!-- Cosy Owl -->
-      <a href="https://cosyowl.com/candle-making-supplies" target="_blank" rel="noopener" class="retailer-card" data-cats="wax equipment wholesale">
-        <div class="card-tag-row">
-          <span class="tag">Wax</span>
-          <span class="tag">Wicks</span>
-          <span class="tag">Bulk Discounts</span>
-        </div>
-        <div class="card-name">Cosy Owl</div>
-        <p class="card-desc">A UK candle supplies retailer with strong bulk discounts and an excellent wick selection covering cotton, CD, ECO and wood wick series. Good all-round option for makers looking for competitive pricing across wax, wicks and containers.</p>
-        <div class="card-footer">
-          <span class="card-url">cosyowl.com</span>
-          <span class="card-arrow">→</span>
-        </div>
-      </a>
-
+    <div class="actions">
+      <a class="btn btn-ink" href="wax-suppliers-uk.html">Compare every supplier</a>
+      <a class="btn btn-line" href="wax-melt-pricing-calculator.html">Work out your price per melt</a>
     </div>
   </div>
 </section>
-
-<hr class="full-divider">
-
-<!-- ── TEMPLATES SHOP (Payhip) ── -->
-<section id="templates">
-  <div class="section">
-    <div class="section-header">
-      <span class="section-label">Maker Templates</span>
-      <h2 class="section-title">Templates to run your <em>wax melt business</em></h2>
-      <div class="section-divider"></div>
+<section class="band" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="tools-title">Free tools</h2>
+      <p>No sign-up. The pricing calculator and batch log save to this browser only.</p>
+    </div>
+    <ul class="snapbar">
+      <li><a href="wax-melts-per-kg-calculator.html"><span class="q">How many melts from 1kg?</span><span class="tool">Melts per kg calculator</span></a></li>
+      <li><a href="fragrance-load-calculator.html"><span class="q">How much fragrance oil?</span><span class="tool">Fragrance load calculator</span></a></li>
+      <li><a href="wax-melt-pricing-calculator.html"><span class="q">What should I charge?</span><span class="tool">Pricing calculator</span></a></li>
+      <li><a href="wax-melt-batch-log.html"><span class="q">What did I pour last time?</span><span class="tool">Batch log</span></a></li>
+      <li><a href="wax-melt-clp-label-checklist.html"><span class="q">Is my label complete?</span><span class="tool">CLP label checklist</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="band" id="retailers" aria-labelledby="dir-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="dir-title">UK supplier directory</h2>
+      <p>20 UK shops for wax, fragrance oils, equipment and packaging. Links open the supplier's own site.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Show suppliers that sell"><button type="button" data-filter="all" aria-pressed="true">All (20)</button><button type="button" data-filter="wax" aria-pressed="false">Wax (16)</button><button type="button" data-filter="fragrance" aria-pressed="false">Fragrance oils (17)</button><button type="button" data-filter="equipment" aria-pressed="false">Equipment (7)</button><button type="button" data-filter="soap" aria-pressed="false">Soap and cosmetics (4)</button><button type="button" data-filter="wholesale" aria-pressed="false">Wholesale (7)</button></div>
+    <ul class="directory" id="retailerGrid">
+      <li data-cats="wax fragrance equipment wholesale"><a class="name" href="https://www.craftovator.co.uk/collections/wax-melt-making" target="_blank" rel="noopener">Craftovator</a><span class="site">craftovator.co.uk</span>
+        <p>Soy wax, fragrance oils, dyes, moulds and accessories for wax melt making.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Equipment</li><li class="chip">Wholesale</li></ul></li>
+      <li data-cats="wax fragrance equipment wholesale"><a class="name" href="https://candle-shack.co.uk/collections/wax-melt-supplies" target="_blank" rel="noopener">Candle Shack</a><span class="site">candle-shack.co.uk</span>
+        <p>Soy and blended waxes, fragrance oils and a full catalogue of candle and wax melt supplies.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Equipment</li><li class="chip">Wholesale</li></ul></li>
+      <li data-cats="wax fragrance equipment"><a class="name" href="https://www.suppliesforcandles.co.uk/" target="_blank" rel="noopener">Supplies for Candles</a><span class="site">suppliesforcandles.co.uk</span>
+        <p>Wicks, containers, waxes and fragrance oils for candles and wax melts.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Equipment</li></ul></li>
+      <li data-cats="fragrance"><a class="name" href="https://blossomoils.co.uk" target="_blank" rel="noopener">Blossom Oils</a><span class="site">blossomoils.co.uk</span>
+        <p>Fragrance oils for wax melts and candles, from florals to gourmands.</p><ul class="chips" aria-label="Sells"><li class="chip">Fragrance oils</li></ul></li>
+      <li data-cats="wax fragrance equipment"><a class="name" href="https://stansfields.shop" target="_blank" rel="noopener">Stansfields</a><span class="site">stansfields.shop</span>
+        <p>Wax, fragrance oils and candle making equipment.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Equipment</li></ul></li>
+      <li data-cats="wax fragrance equipment"><a class="name" href="https://www.craftastik.co.uk" target="_blank" rel="noopener">Craftastik</a><span class="site">craftastik.co.uk</span>
+        <p>An Essex-based supplier (Grays) of soy and paraffin wax, fragrance oils, wicks, dyes, wax melt clamshells and reed diffuser supplies, selling to both hobby makers and businesses.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Equipment</li></ul></li>
+      <li data-cats="wax fragrance wholesale"><a class="name" href="https://www.luxurycandlesupplies.co.uk" target="_blank" rel="noopener">London Luxury Candle Supplies</a><span class="site">luxurycandlesupplies.co.uk</span>
+        <p>A Derbyshire-based supplier (Ashbourne) of candle and wax melt supplies, including A27 soy melt wax from 1kg to 25kg, fragrance oils, candle jars and custom wax melt boxes, for small businesses and wholesale.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Wholesale</li></ul></li>
+      <li data-cats="wax wholesale"><a class="name" href="https://www.natural-waxes.com" target="_blank" rel="noopener">Natural Waxes (Soyaluna)</a><span class="site">natural-waxes.com</span>
+        <p>A UK company (Natural Waxes UK Ltd) selling its own Soyaluna soy wax blends, including a Blend Melt / Pillar Wax for wax melts in 800g, 4kg and 16kg bags, with free UK mainland delivery on orders over £25.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Wholesale</li></ul></li>
+      <li data-cats="wax fragrance wholesale"><a class="name" href="https://www.candlesuppliesuk.com/" target="_blank" rel="noopener">Candle Supplies UK</a><span class="site">candlesuppliesuk.com</span>
+        <p>A Scottish Borders supplier (St Boswells) selling Golden Wax 494 melt and tart soy wax from 500g to 22.68kg, LIQUIDyes candle dyes, fragrance oils and wax melt blister packs, with same-day UK dispatch on orders placed before 1pm.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Wholesale</li></ul></li>
+      <li data-cats="wax fragrance soap"><a class="name" href="https://fizzywhiz.com" target="_blank" rel="noopener">Fizzy Whiz</a><span class="site">fizzywhiz.com</span>
+        <p>Wax melt and bath bomb supplies: fragrance oils, colourants, moulds and wax.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Soap and cosmetics</li></ul></li>
+      <li data-cats="fragrance"><a class="name" href="https://www.fragranceoilstudio.co.uk" target="_blank" rel="noopener">Fragrance Oil Studio</a><span class="site">fragranceoilstudio.co.uk</span>
+        <p>Fragrance oils for wax melts and candles.</p><ul class="chips" aria-label="Sells"><li class="chip">Fragrance oils</li></ul></li>
+      <li data-cats="fragrance wax"><a class="name" href="https://www.scentperfique.com" target="_blank" rel="noopener">Scent Perfique</a><span class="site">scentperfique.com</span>
+        <p>Fragrance oils for wax melt and candle makers.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li></ul></li>
+      <li data-cats="soap fragrance wax"><a class="name" href="https://www.thesoapkitchen.co.uk" target="_blank" rel="noopener">The Soap Kitchen</a><span class="site">thesoapkitchen.co.uk</span>
+        <p>Soap, cosmetic and candle making supplies: fragrance oils, waxes, oils, butters and equipment.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Soap and cosmetics</li></ul></li>
+      <li data-cats="fragrance wax"><a class="name" href="https://theoilstoreuk.com" target="_blank" rel="noopener">The Oil Store UK</a><span class="site">theoilstoreuk.com</span>
+        <p>Fragrance and essential oils for wax melts and candles, plus wax.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li></ul></li>
+      <li data-cats="wax fragrance soap"><a class="name" href="https://www.soakrochford.co.uk" target="_blank" rel="noopener">Soak Rochford</a><span class="site">soakrochford.co.uk</span>
+        <p>Wax melt supplies alongside bath and body making supplies.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Soap and cosmetics</li></ul></li>
+      <li data-cats="wax wholesale"><a class="name" href="https://kerax.com/collections/candle-wax" target="_blank" rel="noopener">Kerax</a><span class="site">kerax.com</span>
+        <p>A UK wax manufacturer making soy, rapeseed, coconut, olive, paraffin and hybrid waxes, which many UK retailers stock. Buying direct means 20kg boxes up to full pallets, with a minimum of six boxes.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Wholesale</li></ul></li>
+      <li data-cats="fragrance equipment"><a class="name" href="https://www.nicandlesupplies.com/" target="_blank" rel="noopener">NI Candle Supplies</a><span class="site">nicandlesupplies.com</span>
+        <p>A Northern Ireland-based supplier of fragrance oils, candle kits and ready-made candles, with a bundles and wholesale range and a CLP information page.</p><ul class="chips" aria-label="Sells"><li class="chip">Fragrance oils</li><li class="chip">Equipment</li></ul></li>
+      <li data-cats="fragrance"><a class="name" href="https://www.fragranceoilsdirect.co.uk" target="_blank" rel="noopener">Fragrance Oils Direct</a><span class="site">fragranceoilsdirect.co.uk</span>
+        <p>A UK online wholesale supplier of fragrance oils. It says every oil has an allergen report, IFRA statement, SDS and CLP information available.</p><ul class="chips" aria-label="Sells"><li class="chip">Fragrance oils</li></ul></li>
+      <li data-cats="wax soap fragrance"><a class="name" href="https://www.thesoapery.co.uk/collections/candle-making-supplies" target="_blank" rel="noopener">The Soapery</a><span class="site">thesoapery.co.uk</span>
+        <p>Rapeseed-coconut and soy waxes with free UK shipping, plus soap bases, carrier oils, fragrance oils and colourants.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Fragrance oils</li><li class="chip">Soap and cosmetics</li></ul></li>
+      <li data-cats="wax equipment wholesale"><a class="name" href="https://cosyowl.com/candle-making-supplies" target="_blank" rel="noopener">Cosy Owl</a><span class="site">cosyowl.com</span>
+        <p>Candle supplies with bulk discounts, and cotton, CD, ECO and wood wick series.</p><ul class="chips" aria-label="Sells"><li class="chip">Wax</li><li class="chip">Equipment</li><li class="chip">Wholesale</li></ul></li>
+    </ul>
+    <p class="dir-foot">Buying in bulk? <a href="wax-suppliers-uk.html">Compare price per kg, minimum orders and delivery</a>. Know a supplier we've missed? <a href="mailto:hello@thewaxbiz.co.uk?subject=Supplier%20suggestion">Tell us</a>.</p>
+  </div>
+</section>
+<section class="band" id="guides" aria-labelledby="guides-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="guides-title">Guides</h2>
+      <p>Written for small UK makers. Law and safety facts come from GOV.UK, HSE and IFRA, with the source on each page.</p>
+    </div>
+    <div class="guide-index">
+      <div class="t-buying">
+        <h3>Buying</h3>
+        <ul>
+          <li><a href="wax-suppliers-uk.html">UK wax suppliers compared</a><span>Price per kg, sizes, minimum orders and delivery</span></li>
+          <li><a href="guide-wholesale.html">Wholesale or retail?</a><span>When a bigger bag of wax saves you money</span></li>
+          <li><a href="guide-packaging.html">Packaging and clamshells</a><span>Clamshells, snap bars and shaped melts</span></li>
+          <li><a href="bath-body.html">Bath and body suppliers</a><span>UK shops for soap and cosmetic making</span></li>
+          <li><a href="amazon-picks.html">Supplies on Amazon UK</a><span>Scales, moulds, thermometers and more</span></li>
+        </ul>
+      </div>
+      <div class="t-making">
+        <h3>Making</h3>
+        <ul>
+          <li><a href="guide-choosing-wax.html">Types of wax for melts</a><span>Soy, rapeseed, coconut, paraffin and blends</span></li>
+          <li><a href="guide-melting-wax.html">How to melt wax</a><span>Microwave, double boiler or electric melter</span></li>
+          <li><a href="guide-fragrance-load.html">Fragrance load and scent throw</a><span>How much oil your wax can hold</span></li>
+          <li><a href="guide-colouring.html">How much dye to use</a><span>Dye chips, liquid dye, mica and blocks</span></li>
+          <li><a href="guide-troubleshooting.html">Wax melt problems fixed</a><span>Sweating, frosting, sinkholes and weak scent</span></li>
+        </ul>
+      </div>
+      <div class="t-safety">
+        <h3>Safety and law</h3>
+        <ul>
+          <li><a href="guide-safety.html">CLP labels, SDS and the law</a><span>What a UK wax melt label must show</span></li>
+          <li><a href="guide-clp-percentage.html">10% or 25% CLP?</a><span>Which percentage your melts need</span></li>
+          <li><a href="guide-insurance.html">Do I need insurance?</a><span>What the law asks and what makers buy</span></li>
+        </ul>
+      </div>
+      <div class="t-selling">
+        <h3>Selling and money</h3>
+        <ul>
+          <li><a href="guide-starting-business.html">Starting a wax melt business</a><span>Kit, suppliers, labels, insurance and tax</span></li>
+          <li><a href="guide-selling-on-etsy.html">Selling on Etsy</a><span>What Etsy takes from each sale</span></li>
+          <li><a href="guide-wax-melt-tax.html">Tax and HMRC</a><span>The £1,000 trading allowance and Self Assessment</span></li>
+          <li><a href="templates.html">Business templates</a><span>Costing, batch log and CLP label files</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="templates" aria-labelledby="shop-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="shop-title">Templates for running the business</h2>
+      <p>Spreadsheets and Word files made for UK wax melt sellers. <a href="templates.html">See all templates and the £14.99 Starter Kit</a>.</p>
     </div>
     <div class="wb-grid">
       <a href="https://payhip.com/b/rIXjG" target="_blank" rel="noopener" class="wb-prod">
@@ -1192,370 +286,107 @@
           <div class="wb-prod-type">Excel spreadsheet</div>
           <div class="wb-prod-name">Costing &amp; Pricing Planner</div>
           <p class="wb-prod-desc">Your true cost per melt, fees for Etsy, website and craft fairs, and the price that hits your target margin.</p>
-          <div class="wb-prod-foot"><span class="wb-prod-price">£5.99</span><span class="wb-prod-cta">Buy on Payhip →</span></div>
+          <div class="wb-prod-foot"><span class="wb-prod-price">£5.99</span><span class="wb-prod-cta">Buy on Payhip</span></div>
         </div>
       </a>
-      <a href="https://payhip.com/b/tBwbN" target="_blank" rel="noopener" class="wb-prod">
+<a href="https://payhip.com/b/tBwbN" target="_blank" rel="noopener" class="wb-prod">
         <div class="wb-prod-img"><img src="assets/shop/income-expenses-tracker.jpg" alt="Income &amp; Expenses Tracker 2026/27 cover" width="800" height="600" loading="lazy"></div>
         <div class="wb-prod-body">
           <div class="wb-prod-type">Excel spreadsheet</div>
           <div class="wb-prod-name">Income &amp; Expenses Tracker 2026/27</div>
           <p class="wb-prod-desc">Sales and costs across the UK tax year, the trading allowance check and an estimated tax pot, Scottish bands included.</p>
-          <div class="wb-prod-foot"><span class="wb-prod-price">£5.99</span><span class="wb-prod-cta">Buy on Payhip →</span></div>
+          <div class="wb-prod-foot"><span class="wb-prod-price">£5.99</span><span class="wb-prod-cta">Buy on Payhip</span></div>
         </div>
       </a>
-      <a href="https://payhip.com/b/MIU9X" target="_blank" rel="noopener" class="wb-prod">
+<a href="https://payhip.com/b/MIU9X" target="_blank" rel="noopener" class="wb-prod">
         <div class="wb-prod-img"><img src="assets/shop/clp-label-templates.jpg" alt="CLP Label Templates cover" width="800" height="600" loading="lazy"></div>
         <div class="wb-prod-body">
           <div class="wb-prod-type">Word templates</div>
           <div class="wb-prod-name">CLP Label Templates</div>
           <p class="wb-prod-desc">Editable clamshell labels for Avery L7165 and L7173 sheets, plus a front label and how-to guide.</p>
-          <div class="wb-prod-foot"><span class="wb-prod-price">£6.00</span><span class="wb-prod-cta">Buy on Payhip →</span></div>
+          <div class="wb-prod-foot"><span class="wb-prod-price">£6.00</span><span class="wb-prod-cta">Buy on Payhip</span></div>
         </div>
       </a>
-      <a href="https://payhip.com/b/VfzlO" target="_blank" rel="noopener" class="wb-prod">
+<a href="https://payhip.com/b/VfzlO" target="_blank" rel="noopener" class="wb-prod">
         <div class="wb-prod-img"><img src="assets/shop/batch-log-recipe-book.jpg" alt="Batch Log &amp; Recipe Book cover" width="800" height="600" loading="lazy"></div>
         <div class="wb-prod-body">
           <div class="wb-prod-type">Excel spreadsheet</div>
           <div class="wb-prod-name">Batch Log &amp; Recipe Book</div>
           <p class="wb-prod-desc">Recipe cards that scale to any batch, cure-until dates, throw scores and SDS/CLP traceability for every pour.</p>
-          <div class="wb-prod-foot"><span class="wb-prod-price">£6.00</span><span class="wb-prod-cta">Buy on Payhip →</span></div>
+          <div class="wb-prod-foot"><span class="wb-prod-price">£6.00</span><span class="wb-prod-cta">Buy on Payhip</span></div>
         </div>
       </a>
     </div>
-    <div class="wb-shop-more"><a href="templates.html" class="btn-primary">See all templates and the £14.99 Starter Kit →</a></div>
   </div>
 </section>
-
-<hr class="full-divider">
-
-<!-- ── PRINTABLE PILOT (quiet line) ── -->
-<section class="wb-clutvi wb-clutvi-quiet" id="printable-pilot" aria-label="Printable Pilot">
-  <div class="wb-clutvi-inner">
-    <p class="wb-clutvi-text">Selling printables too? <a href="https://printablepilot.com" target="_blank" rel="noopener"><strong>Printable Pilot</strong></a> helps digital download sellers find a niche, turn it into product ideas with Canva and ChatGPT prompts, and score a listing out of 10 before publishing.</p>
+<section class="band" aria-label="Other things that might help">
+  <div class="wrap">
+    <div class="asides">
+      <p><strong>Buying on Amazon?</strong> Our <a href="amazon-picks.html">Amazon picks</a> cover scales, moulds, thermometers and packaging. We earn from qualifying purchases.</p>
+      <p><strong>Filming a pour for TikTok?</strong> Our sister app, <a href="https://clutvi.com/?utm_source=thewaxbiz&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">Clutvi</a>, scores your video idea out of 100 before you film it.</p>
+      <p><strong>Selling printables too?</strong> <a href="https://printablepilot.com" target="_blank" rel="noopener">Printable Pilot</a> finds a niche, turns it into product ideas and scores a listing out of 10.</p>
+    </div>
   </div>
 </section>
-
-<!-- ── AMAZON BANNER ── -->
-<div style="background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.04));border-top:1px solid rgba(201,168,76,0.25);border-bottom:1px solid rgba(201,168,76,0.25);padding:2.5rem 3rem;text-align:center">
-  <div style="max-width:700px;margin:0 auto">
-    <p style="font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem">✦ Affiliate Picks ✦</p>
-    <p style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--cream);margin-bottom:0.8rem;line-height:1.1">Shop Wax Melt Supplies <em style="font-style:italic;color:var(--gold-light)">on Amazon</em></p>
-    <p style="font-size:0.85rem;color:var(--cream-dim);max-width:500px;margin:0 auto 1.8rem;line-height:1.8">Hand-picked wax, fragrance oils, moulds, equipment and packaging — all available with fast UK delivery.</p>
-    <a href="amazon-picks.html" style="background:var(--gold);color:#2a2218;padding:0.85rem 2.5rem;font-family:'Jost',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background 0.3s;margin-right:0.75rem" onmouseover="this.style.background='#cda94f'" onmouseout="this.style.background='#b8943a'">Browse Amazon Picks</a>
-
-    <p style="font-size:0.65rem;color:var(--text-dim);margin-top:1.2rem">As an Amazon Associate we earn from qualifying purchases · tag: cazza09-21</p>
-  </div>
-</div>
-
-<hr class="full-divider">
-
-<!-- ── BUYING GUIDES ── -->
-<section id="guides" class="guides-bg">
-  <div class="section">
-    <div class="section-header">
-      <span class="section-label">Knowledge Hub</span>
-      <h2 class="section-title">Buying <em>Guides &amp; Tips</em></h2>
-      <div class="section-divider"></div>
-    </div>
-
-    <div class="guides-grid">
-
-      <div class="guide-card">
-        <span class="guide-icon">⚖️</span>
-        <h3 class="guide-title">UK Wax Suppliers Compared</h3>
-        <p class="guide-text">Price per kg, bag sizes, minimum orders and delivery for UK wax and wax melt suppliers, checked on each supplier's own site.</p>
-        <a href="wax-suppliers-uk.html" class="guide-read">compare UK wax suppliers →</a>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">The Wax Biz</div>
+        <p>Supplier prices, free calculators and plain guides for people making and selling wax melts in the UK.</p>
       </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🚀</span>
-        <h3 class="guide-title">Starting a Wax Melt Business</h3>
-        <p class="guide-text">A complete beginner's roadmap for UK makers — the kit you need, where to source supplies, the legal and CLP essentials, insurance and tax, how to price for profit, startup costs and where to sell.</p>
-        <a href="guide-starting-business.html" class="guide-read">Read Guide →</a>
+      <div>
+        <h2>Suppliers</h2>
+        <ul>
+          <li><a href="wax-suppliers-uk.html">Wax prices compared</a></li>
+          <li><a href="index.html#retailers">Supplier directory</a></li>
+          <li><a href="bath-body.html">Bath and body suppliers</a></li>
+          <li><a href="amazon-picks.html">Amazon picks</a></li>
+          <li><a href="mailto:hello@thewaxbiz.co.uk?subject=Supplier%20suggestion">Suggest a supplier</a></li>
+        </ul>
       </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🕯️</span>
-        <h3 class="guide-title">Choosing the Right Wax</h3>
-        <p class="guide-text">Soy, paraffin, coconut, beeswax or a blend? Each wax type offers different melt pools, scent throw and finish. Soy wax is popular for clean burning, while coconut blends give a creamy, glossy aesthetic ideal for clamshells.</p>
-        <a href="guide-choosing-wax.html" class="guide-read">Read Guide →</a>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
+        </ul>
       </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🌸</span>
-        <h3 class="guide-title">Fragrance Oil Load & Throw</h3>
-        <p class="guide-text">Understanding fragrance load (typically 6–10% for wax melts) is key to a strong scent throw. Always test your chosen fragrance oil with your wax at different percentages before bulk buying.</p>
-        <a href="guide-fragrance-load.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🧮</span>
-        <h3 class="guide-title">Wax Melts Per Kg Calculator</h3>
-        <p class="guide-text">How many clamshells, snap bars or shapes will 1kg of wax make? Or how much wax do you need for an order of 50? Includes fragrance oil and wastage.</p>
-        <a href="wax-melts-per-kg-calculator.html" class="guide-read">Open Calculator →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">⚖️</span>
-        <h3 class="guide-title">Fragrance Load Calculator</h3>
-        <p class="guide-text">Enter your wax weight and load percentage to get exactly how many grams and ml of fragrance oil to add, with per-pot amounts and a warning if you go over your wax's maximum.</p>
-        <a href="fragrance-load-calculator.html" class="guide-read">Open Calculator →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">💷</span>
-        <h3 class="guide-title">Wax Melt Pricing Calculator</h3>
-        <p class="guide-text">Add up wax, fragrance, packaging and Etsy, website or craft fair fees to see your real cost per melt, profit and margin, and the price you need to hit your target.</p>
-        <a href="wax-melt-pricing-calculator.html" class="guide-read">Open Calculator →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">📒</span>
-        <h3 class="guide-title">Batch Log &amp; Recipe Tracker</h3>
-        <p class="guide-text">Record the wax, fragrance, load, temperatures and cure date of every batch. Search past batches, reuse a recipe in one click and export it all to a spreadsheet.</p>
-        <a href="wax-melt-batch-log.html" class="guide-read">Open Batch Log →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">✅</span>
-        <h3 class="guide-title">CLP Label Checklist</h3>
-        <p class="guide-text">Tick off everything a UK wax melt label needs: supplier details, net weight, pictograms, hazard and allergen statements, batch codes, plus the extra rules for Northern Ireland and the EU.</p>
-        <a href="wax-melt-clp-label-checklist.html" class="guide-read">Open Checklist →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🎨</span>
-        <h3 class="guide-title">Colouring Your Wax Melts</h3>
-        <p class="guide-text">Liquid dyes, dye chips and mica powders each create different effects. Liquid dyes give vivid, consistent colour; micas create shimmer but can affect skin-safe ratings — always check your supplier's specifications.</p>
-        <a href="guide-colouring.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🧪</span>
-        <h3 class="guide-title">Testing & Safety Standards</h3>
-        <p class="guide-text">UK wax melt makers must comply with CLP (Classification, Labelling and Packaging) regulations. Ensure your fragrance oils come with Safety Data Sheets (SDS) and that you label products correctly before selling.</p>
-        <a href="guide-safety.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">📦</span>
-        <h3 class="guide-title">Packaging & Clamshells</h3>
-        <p class="guide-text">Clamshells, snap bars, heart melts, shaped melts — your packaging choices affect both presentation and shelf life. Choose food-safe moulds for shapes and ensure packaging is clearly labelled for retail sale.</p>
-        <a href="guide-packaging.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">💰</span>
-        <h3 class="guide-title">Buying Wholesale vs Retail</h3>
-        <p class="guide-text">Many UK suppliers offer tiered pricing — buying 1kg vs 5kg of wax can significantly reduce your cost per unit. Several retailers on this directory offer dedicated wholesale accounts for small businesses.</p>
-        <a href="guide-wholesale.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🔧</span>
-        <h3 class="guide-title">Troubleshooting Common Problems</h3>
-        <p class="guide-text">Frosting, sinkholes, wet spots, sweating and weak scent throw — every common wax melt and candle fault explained, with the cause and a reliable fix for each, plus the kit that helps you avoid them.</p>
-        <a href="guide-troubleshooting.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🏷️</span>
-        <h3 class="guide-title">10% or 25% CLP?</h3>
-        <p class="guide-text">Which CLP percentage your wax melts need, why your fragrance load changes the warnings on your label, and why blended scents need their own CLP worked out at the total load.</p>
-        <a href="guide-clp-percentage.html" class="guide-read">Read Guide →</a>
-      </div>
-      <div class="guide-card">
-        <span class="guide-icon">🛡️</span>
-        <h3 class="guide-title">Do I Need Insurance?</h3>
-        <p class="guide-text">What UK law actually requires when you sell wax melts, public vs products liability, what craft fairs ask for, and why you should tell your home insurer.</p>
-        <a href="guide-insurance.html" class="guide-read">Read Guide →</a>
-      </div>
-      <div class="guide-card">
-        <span class="guide-icon">🔥</span>
-        <h3 class="guide-title">How to Melt Wax</h3>
-        <p class="guide-text">Microwave, double boiler or electric melter? Which suits your wax and batch size, how to get the temperature right, and what to do if hot wax catches fire.</p>
-        <a href="guide-melting-wax.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🛍️</span>
-        <h3 class="guide-title">Selling on Etsy</h3>
-        <p class="guide-text">What Etsy really takes from a wax melt sale, with a worked example, what your listing must show under CLP, Offsite Ads, and the rules for EU and Northern Ireland buyers.</p>
-        <a href="guide-selling-on-etsy.html" class="guide-read">Read Guide →</a>
-      </div>
-
-      <div class="guide-card">
-        <span class="guide-icon">🧾</span>
-        <h3 class="guide-title">Tax &amp; HMRC</h3>
-        <p class="guide-text">When selling wax melts counts as trading, the £1,000 trading allowance, Self Assessment dates, what you can claim, and what Etsy reports to HMRC.</p>
-        <a href="guide-wax-melt-tax.html" class="guide-read">Read Guide →</a>
-      </div>
-
-    </div>
-
-    <!-- Tips Strip -->
-    <div class="tips-strip" id="tips">
-      <div class="tip-item">
-        <div class="tip-num">01</div>
-        <div class="tip-title">Always Test First</div>
-        <p class="tip-text">Before committing to a new fragrance or wax combination, always run a small test batch and cure for at least 48 hours.</p>
-      </div>
-      <div class="tip-item">
-        <div class="tip-num">02</div>
-        <div class="tip-title">Track Your Recipes</div>
-        <p class="tip-text">Keep a detailed log of every batch — wax type, fragrance percentage, pouring temp and colour. Consistency is key to building a reliable product range.</p>
-      </div>
-      <div class="tip-item">
-        <div class="tip-num">03</div>
-        <div class="tip-title">Check Flash Points</div>
-        <p class="tip-text">Your fragrance oil's flash point must be above your pouring temperature. This affects both safety and scent retention in the finished melt.</p>
-      </div>
-      <div class="tip-item">
-        <div class="tip-num">04</div>
-        <div class="tip-title">Join Maker Communities</div>
-        <p class="tip-text">UK Facebook groups and Reddit communities like r/candlemaking are invaluable for sharing supplier recommendations and troubleshooting issues.</p>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#guides">All guides</a></li>
+          <li><a href="templates.html">Templates shop</a></li>
+          <li><a href="https://clutvi.com/?utm_source=thewaxbiz&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">Clutvi, our sister app</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
+        </ul>
       </div>
     </div>
-
-  </div>
-</section>
-
-<hr class="full-divider">
-
-<!-- ── AMAZON PICKS TEASER ── -->
-<section id="amazon">
-  <div class="section">
-    <div class="section-header">
-      <span class="section-label">Affiliate Picks</span>
-      <h2 class="section-title">Recommended on <em>Amazon</em></h2>
-      <div class="section-divider"></div>
+    <div class="foot-small">
+      <p>As an Amazon Associate we earn from qualifying purchases. Supplier links are for information; check each supplier's terms before you order.</p>
+      <p>© 2026 The Wax Biz. Questions or corrections: <a href="mailto:hello@thewaxbiz.co.uk">hello@thewaxbiz.co.uk</a></p>
     </div>
-    <div style="text-align:center;padding:1rem 0 3rem">
-      <p style="font-size:0.92rem;color:var(--cream-dim);max-width:520px;margin:0 auto 2.5rem;line-height:1.85">We've hand-picked the best wax melt making supplies available on Amazon UK — from soy wax and fragrance oils to moulds, equipment, dyes and packaging. All linked with our affiliate tag at no extra cost to you.</p>
-      <a href="amazon-picks.html" class="btn-primary" style="display:inline-block">Browse Amazon Picks →</a>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;max-width:900px;margin:0 auto">
-      <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem 1rem;text-align:center">
-        <div style="font-size:1.8rem;margin-bottom:0.6rem">🕯️</div>
-        <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">Wax & Bases</div>
-      </div>
-      <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem 1rem;text-align:center">
-        <div style="font-size:1.8rem;margin-bottom:0.6rem">🌸</div>
-        <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">Fragrance Oils</div>
-      </div>
-      <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem 1rem;text-align:center">
-        <div style="font-size:1.8rem;margin-bottom:0.6rem">🧱</div>
-        <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">Moulds & Tins</div>
-      </div>
-      <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem 1rem;text-align:center">
-        <div style="font-size:1.8rem;margin-bottom:0.6rem">⚗️</div>
-        <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">Equipment</div>
-      </div>
-      <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem 1rem;text-align:center">
-        <div style="font-size:1.8rem;margin-bottom:0.6rem">🎨</div>
-        <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">Colourants</div>
-      </div>
-      <div style="background:var(--card);border:1px solid var(--border);padding:1.5rem 1rem;text-align:center">
-        <div style="font-size:1.8rem;margin-bottom:0.6rem">📦</div>
-        <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">Packaging</div>
-      </div>
-    </div>
-    <p style="text-align:center;font-size:0.68rem;color:var(--text-dim);margin-top:2.5rem">As an Amazon Associate we earn from qualifying purchases at no extra cost to you.</p>
-  </div>
-</section>
-<section class="wb-clutvi wb-clutvi-quiet" id="clutvi" aria-label="Clutvi">
-  <div class="wb-clutvi-inner">
-    <p class="wb-clutvi-text">Filming a pour or a restock for TikTok or Instagram? Our sister app, <a href="https://clutvi.com/?utm_source=thewaxbiz&utm_medium=referral&utm_campaign=site" target="_blank" rel="noopener"><strong>Clutvi</strong></a>, scores your video idea out of 100 before you film it.</p>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand-name">The Wax Biz</div>
-      <p class="footer-brand-desc">Your curated guide to the finest UK wax melt and candle supply retailers. Helping makers find the right supplies, every time.</p>
-    </div>
-    <div>
-      <div class="footer-col-title">Directory</div>
-      <ul class="footer-links">
-        <li><a href="#retailers">All Retailers</a></li>
-        <li><a href="#retailers">Fragrance Specialists</a></li>
-        <li><a href="#retailers">Wholesale Suppliers</a></li>
-        <li><a href="#retailers">Equipment &amp; Moulds</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-col-title">Resources</div>
-      <ul class="footer-links">
-        <li><a href="#guides">Buying Guides</a></li>
-        <li><a href="wax-melts-per-kg-calculator.html">Melts Per Kg Calculator</a></li>
-        <li><a href="fragrance-load-calculator.html">Fragrance Load Calculator</a></li>
-        <li><a href="wax-melt-pricing-calculator.html">Pricing Calculator</a></li>
-        <li><a href="wax-melt-batch-log.html">Batch Log</a></li>
-        <li><a href="wax-melt-clp-label-checklist.html">CLP Label Checklist</a></li>
-        <li><a href="#tips">Maker Tips</a></li>
-        <li><a href="https://clutvi.com/?utm_source=thewaxbiz&utm_medium=referral&utm_campaign=site" target="_blank" rel="noopener">Clutvi (sister app)</a></li>
-        <li><a href="templates.html">Templates Shop</a></li>
-        <li><a href="amazon-picks.html">Amazon Picks</a></li>
-        <li><a href="mailto:hello@thewaxbiz.co.uk?subject=Retailer%20suggestion">Submit a Retailer</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p class="footer-copy">© 2026 The Wax Biz · All rights reserved</p>
-    <p class="footer-affiliate-note">As an Amazon Associate we earn from qualifying purchases. Retailer links are provided for information only. Always check supplier terms before ordering.</p>
   </div>
 </footer>
-
 <script>
-  // ── Filter Logic ──
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.retailer-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.dataset.filter;
-
-      cards.forEach(card => {
-        if (filter === 'all') {
-          card.classList.remove('hidden');
-          return;
-        }
-        const cats = card.dataset.cats || '';
-        if (cats.includes(filter)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
+  // Supplier filter: show the suppliers that sell the chosen thing
+  (function () {
+    var btns = document.querySelectorAll('.filters button');
+    var rows = document.querySelectorAll('#retailerGrid > li');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        var f = btn.dataset.filter;
+        rows.forEach(function (r) { r.hidden = f !== 'all' && (' ' + r.dataset.cats + ' ').indexOf(' ' + f + ' ') < 0; });
       });
     });
-  });
-
-  // ── Scroll-triggered fade-in ──
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.retailer-card, .guide-card, .amazon-card, .tip-item').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color 0.4s, background 0.4s';
-    observer.observe(el);
-  });
+  })();
 </script>
-
 <script src="assets/js/site.js"></script>
 <script defer src="assets/js/analytics.js"></script>
 </body>

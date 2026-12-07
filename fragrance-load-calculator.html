@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,11 +23,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fragrance Load Calculator showing 40 g of oil for 500 g of wax at 8%">
 <meta name="twitter:image" content="https://thewaxbiz.co.uk/assets/og/og-fragrance-load-calculator.png">
-<link rel="preload" href="assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/tools.css">
-<link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,42 +109,41 @@
   ]
 }
 </script>
+<link rel="preload" href="assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sheet.css">
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<nav aria-label="Main">
   <a href="index.html" class="nav-logo">The Wax Biz</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="site-nav">
-    <li><a href="index.html#retailers">Retailers</a></li>
-    <li><a href="index.html#guides">Buying Guides</a></li>
+    <li><a href="wax-suppliers-uk.html">Wax prices</a></li>
+    <li><a href="index.html#retailers">Suppliers</a></li>
     <li class="nav-sub-wrap">
       <button type="button" class="nav-sub-toggle active" aria-expanded="false" aria-controls="tools-menu">Tools</button>
       <div class="nav-sub" id="tools-menu"><ul>
-        <li><a href="wax-melts-per-kg-calculator.html">Melts Per Kg Calculator</a></li>
-        <li><a href="fragrance-load-calculator.html" aria-current="page">Fragrance Load Calculator</a></li>
-        <li><a href="wax-melt-pricing-calculator.html">Pricing Calculator</a></li>
-        <li><a href="wax-melt-batch-log.html">Batch Log</a></li>
-        <li><a href="wax-melt-clp-label-checklist.html">CLP Label Checklist</a></li>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html" aria-current="page">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
       </ul></div>
     </li>
+    <li><a href="index.html#guides">Guides</a></li>
     <li><a href="templates.html">Templates</a></li>
-    <li><a href="amazon-picks.html">Amazon Picks</a></li>
   </ul>
 </nav>
-<div class="page-hero">
-  <span class="section-label">✦ Free Tool ✦</span>
-  <h1 class="page-title">Wax Melt <em>Fragrance Load Calculator</em></h1>
-  <p class="page-sub">Work out exactly how much fragrance oil to add to your wax, in grams and ml.</p>
-  <div class="divider"></div>
-</div>
-<main class="article-wrap">
-  <div class="breadcrumb">
-    <a href="index.html">Home</a>
-    <span>/</span>
-    <span>Tools</span>
-    <span>/</span>
-    <span>Fragrance Load Calculator</span>
+</header>
+<div class="page-band t-tools">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li><a href="index.html#tools">Tools</a></li></ol>
+    <h1>Wax melt fragrance load calculator</h1>
+    <p class="stand">Work out how much fragrance oil to add to your wax, in grams and ml.</p>
   </div>
+</div>
+<main id="main" class="article t-tools">
 
 <p class="lead">Enter your wax weight and fragrance load, and this calculator tells you how much fragrance oil to weigh out, in grams and ml. Add a pot count to get the amount per melt or candle. Results update as you type.</p>
 
@@ -194,7 +188,7 @@
     </div>
 
     <div class="field">
-      <label for="fl-pots">Number of melts or pots <span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--text-dim)">(optional)</span></label>
+      <label for="fl-pots">Number of melts or pots <span>(optional)</span></label>
       <input type="number" id="fl-pots" inputmode="numeric" min="1" step="1" placeholder="e.g. 20" aria-describedby="fl-pots-error">
       <p class="field-error" id="fl-pots-error"></p>
     </div>
@@ -225,13 +219,13 @@
   <noscript><p class="field-hint">This calculator needs JavaScript. To work it out by hand: wax weight × load ÷ 100 = fragrance oil in grams.</p></noscript>
 </form>
 
-<h2>How fragrance load <em>works</em></h2>
+<h2>How fragrance load works</h2>
 <p>Fragrance load is the weight of fragrance oil as a percentage of the weight of your wax. At 8%, every 100 g of wax takes 8 g of oil, so 500 g of wax needs 40 g. Always weigh fragrance oil on digital scales rather than measuring by volume, as oils vary in density.</p>
 <p>Each wax can only hold so much oil. Paraffin has a tighter, more uniform structure that binds fragrance well, so it tolerates loads up to around 12% and gives a strong hot throw. Soy is softer and more crystalline, so it usually tops out at about 10% and can take longer to cure before the scent peaks. Coconut blends sit close to soy, and palm holds less again.</p>
 <p>More oil does not mean more scent. Past the wax's limit, oil the wax cannot hold seeps out as beads on the surface, known as sweating. You may also see a soft or greasy set, poor release from clamshells, frosting and a weaker throw. Overloaded wax is a safety risk too: loose oil can raise the risk of fire on a warmer and may take you over the safe limit on your fragrance's IFRA certificate, which also changes the CLP label you need. Your oil's maximum usage rate always takes priority over the wax's.</p>
 <p>For more on oils and scent throw, read our <a href="guide-fragrance-load.html">fragrance oil load guide</a>.</p>
 
-<h2>Typical loads <em>by wax</em></h2>
+<h2>Typical loads by wax</h2>
 <div class="table-wrap">
 <table class="comparison-table">
   <caption class="sr-only">Typical and maximum fragrance loads by wax type</caption>
@@ -250,7 +244,7 @@
   <p><strong>Check your supplier's figures:</strong> blends vary, so the maximum on your wax's spec sheet and on your fragrance oil's IFRA certificate both override this table. Use whichever is lower.</p>
 </div>
 
-<h2>Frequently asked <em>questions</em></h2>
+<h2>Frequently asked questions</h2>
 <dl class="faq">
   <dt>What fragrance load should I use for wax melts?</dt>
   <dd><p>Most UK makers start at 8% and test from there. Soy and coconut blends usually sit between 6% and 10%, paraffin up to 12% and palm up to 8%. Never go above the maximum on your fragrance oil's IFRA certificate, even if your wax will hold more.</p></dd>
@@ -262,27 +256,57 @@
   <dd><p>Divide the grams by the oil's density. This calculator assumes 0.95 g/ml, which is typical, so 40 g is about 42 ml. Densities vary between oils, so weighing on digital scales is always more accurate than measuring by volume. Your oil's Safety Data Sheet lists its exact density.</p></dd>
 </dl>
 
-<h2>Next <em>steps</em></h2>
+<h2>Next steps</h2>
 <div class="guide-nav">
-  <a href="guide-packaging.html"><div class="guide-nav-label">Guide →</div><div class="guide-nav-title">Packaging &amp; Clamshells</div><p class="guide-nav-text">Choose clamshells, snap bars and labels for your finished melts.</p></a>
-  <a href="wax-melt-pricing-calculator.html"><div class="guide-nav-label">Tool →</div><div class="guide-nav-title">Wax Melt Pricing Calculator</div><p class="guide-nav-text">Turn your batch costs into a profitable selling price.</p></a>
-  <a href="amazon-picks.html"><div class="guide-nav-label">Kit →</div><div class="guide-nav-title">Amazon Picks</div><p class="guide-nav-text">Scales, jugs, wax and oils we recommend for accurate batches.</p></a>
+  <a href="guide-packaging.html"><div class="guide-nav-label">Guide</div><div class="guide-nav-title">Packaging and clamshells</div><p class="guide-nav-text">Choose clamshells, snap bars and labels for your finished melts.</p></a>
+  <a href="wax-melt-pricing-calculator.html"><div class="guide-nav-label">Tool</div><div class="guide-nav-title">Wax melt pricing calculator</div><p class="guide-nav-text">Turn your batch costs into a profitable selling price.</p></a>
+  <a href="amazon-picks.html"><div class="guide-nav-label">Kit</div><div class="guide-nav-title">Amazon picks</div><p class="guide-nav-text">Scales, jugs, wax and oils we recommend for accurate batches.</p></a>
 </div>
+
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">The Wax Biz</div>
-    <ul class="footer-nav">
-      <li><a href="index.html#retailers">Retailers</a></li>
-      <li><a href="index.html#guides">All Guides</a></li>
-      <li><a href="fragrance-load-calculator.html">Tools</a></li>
-      <li><a href="templates.html">Templates Shop</a></li>
-      <li><a href="amazon-picks.html">Amazon Picks</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
-    </ul>
-    <p class="footer-copy">© 2026 The Wax Biz · Amazon links are affiliate links. As an Amazon Associate we earn from qualifying purchases.</p>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">The Wax Biz</div>
+        <p>Supplier prices, free calculators and plain guides for people making and selling wax melts in the UK.</p>
+      </div>
+      <div>
+        <h2>Suppliers</h2>
+        <ul>
+          <li><a href="wax-suppliers-uk.html">Wax prices compared</a></li>
+          <li><a href="index.html#retailers">Supplier directory</a></li>
+          <li><a href="bath-body.html">Bath and body suppliers</a></li>
+          <li><a href="amazon-picks.html">Amazon picks</a></li>
+          <li><a href="mailto:hello@thewaxbiz.co.uk?subject=Supplier%20suggestion">Suggest a supplier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#guides">All guides</a></li>
+          <li><a href="templates.html">Templates shop</a></li>
+          <li><a href="https://clutvi.com/?utm_source=thewaxbiz&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">Clutvi, our sister app</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>As an Amazon Associate we earn from qualifying purchases. Supplier links are for information; check each supplier's terms before you order.</p>
+      <p>© 2026 The Wax Biz. Questions or corrections: <a href="mailto:hello@thewaxbiz.co.uk">hello@thewaxbiz.co.uk</a></p>
+    </div>
   </div>
 </footer>
 

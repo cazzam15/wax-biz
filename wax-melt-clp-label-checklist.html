@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,55 +23,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Wax Biz — UK candle &amp; wax melt supplies directory">
 <meta name="twitter:image" content="https://thewaxbiz.co.uk/og-image.png">
-<link rel="preload" href="assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/tools.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<style>
-  /* ── CLP checklist ── */
-  .disclaimer{background:var(--warn-bg);border:1px solid var(--warn);border-left:3px solid var(--warn);padding:1rem 1.2rem;margin:0 0 2rem;font-size:0.88rem;color:var(--warn);line-height:1.6}
-  .disclaimer p{margin:0;color:inherit;font-size:inherit}
-  .disclaimer a{color:inherit}
-  .progress{position:sticky;top:82px;z-index:5;background:var(--bg);padding:0.8rem 0;margin-bottom:1rem;border-bottom:1px solid var(--border)}
-  .progress-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-  .progress-text{font-size:0.85rem;color:var(--cream);font-weight:400}
-  .progress-bar{height:6px;background:var(--bg3);margin-top:0.6rem;overflow:hidden}
-  .progress-bar span{display:block;height:100%;width:0;background:var(--gold);transition:width 0.3s}
-  .progress-actions{display:flex;gap:0.5rem}
-  .btn-sm{font:inherit;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-light);background:none;border:1px solid var(--border-strong);padding:0.5rem 0.9rem;min-height:40px;cursor:pointer}
-  .btn-sm:hover{background:var(--bg3)}
-  .btn-sm:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .check-section{margin:2.5rem 0 0}
-  .check-section h2{margin-top:0}
-  .check-intro{font-size:0.9rem}
-  .checklist{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:0.7rem}
-  .checklist li{margin:0}
-  .check{display:grid;grid-template-columns:auto 1fr;gap:0.9rem;align-items:start;background:var(--card);border:1px solid var(--border);padding:1rem 1.1rem;cursor:pointer;transition:border-color 0.2s,background 0.2s}
-  .check:hover{border-color:var(--border-strong)}
-  .check input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:1.5px solid var(--gold);background:var(--bg);margin:0.1rem 0 0;cursor:pointer;display:grid;place-content:center;flex-shrink:0}
-  .check input::after{content:'';width:12px;height:7px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-  .check input:checked{background:var(--gold)}
-  .check input:checked::after{opacity:1}
-  .check input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .check-title{display:block;font-size:0.98rem;color:var(--cream);font-weight:400;line-height:1.5}
-  .check-why{display:block;font-size:0.84rem;color:var(--cream-dim);line-height:1.65;margin-top:0.3rem}
-  .check-why a{color:var(--gold-light)}
-  .check:has(input:checked){background:var(--bg3)}
-  .check:has(input:checked) .check-title{text-decoration:line-through;text-decoration-color:var(--gold-dim)}
-  .sources{font-size:0.85rem}
-  .sources li{font-size:0.85rem}
-  .sources a{color:var(--gold-light)}
-  @media(max-width:768px){.progress{top:77px}}
-  @media print{
-    nav,.page-hero,.breadcrumb,.progress-actions,footer,.after-list .guide-nav{display:none!important}
-    body{background:#fff}
-    body::before{display:none}
-    .progress{position:static}
-    .check{break-inside:avoid;border-color:#999}
-    .article-wrap{padding:0}
-  }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,42 +87,41 @@
   ]
 }
 </script>
+<link rel="preload" href="assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sheet.css">
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<nav aria-label="Main">
   <a href="index.html" class="nav-logo">The Wax Biz</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="site-nav">
-    <li><a href="index.html#retailers">Retailers</a></li>
-    <li><a href="index.html#guides">Buying Guides</a></li>
+    <li><a href="wax-suppliers-uk.html">Wax prices</a></li>
+    <li><a href="index.html#retailers">Suppliers</a></li>
     <li class="nav-sub-wrap">
       <button type="button" class="nav-sub-toggle active" aria-expanded="false" aria-controls="tools-menu">Tools</button>
       <div class="nav-sub" id="tools-menu"><ul>
-        <li><a href="wax-melts-per-kg-calculator.html">Melts Per Kg Calculator</a></li>
-        <li><a href="fragrance-load-calculator.html">Fragrance Load Calculator</a></li>
-        <li><a href="wax-melt-pricing-calculator.html">Pricing Calculator</a></li>
-        <li><a href="wax-melt-batch-log.html">Batch Log</a></li>
-        <li><a href="wax-melt-clp-label-checklist.html" aria-current="page">CLP Label Checklist</a></li>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html" aria-current="page">CLP label checklist</a></li>
       </ul></div>
     </li>
+    <li><a href="index.html#guides">Guides</a></li>
     <li><a href="templates.html">Templates</a></li>
-    <li><a href="amazon-picks.html">Amazon Picks</a></li>
   </ul>
 </nav>
-<div class="page-hero">
-  <span class="section-label">✦ Free Tool ✦</span>
-  <h1 class="page-title">Wax Melt <em>CLP Label</em> Checklist</h1>
-  <p class="page-sub">Tick off everything your wax melt labels and paperwork need before you sell in the UK.</p>
-  <div class="divider"></div>
-</div>
-<main class="article-wrap">
-  <div class="breadcrumb">
-    <a href="index.html">Home</a>
-    <span>/</span>
-    <span>Tools</span>
-    <span>/</span>
-    <span>CLP Label Checklist</span>
+</header>
+<div class="page-band t-tools">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li><a href="index.html#tools">Tools</a></li></ol>
+    <h1>Wax melt CLP label checklist</h1>
+    <p class="stand">Tick off everything your wax melt labels and paperwork need before you sell in the UK.</p>
   </div>
+</div>
+<main id="main" class="article t-tools">
 
 <p class="lead">Use this checklist when you design a label, add a new scent or change your fragrance load. It covers what has to be on a CLP label in Great Britain, the documents behind it, and the extra rules if you post to Northern Ireland or the EU. Your ticks are saved in this browser.</p>
 
@@ -193,7 +143,7 @@
 <form id="cl-form" onsubmit="return false">
 
 <section class="check-section" aria-labelledby="cl-s1">
-  <h2 id="cl-s1">Before you <em>label</em></h2>
+  <h2 id="cl-s1">Before you label</h2>
   <p class="check-intro">Your label is only as good as the information behind it. Get these for every fragrance oil and colour you use.</p>
   <ul class="checklist">
     <li><label class="check"><input type="checkbox" data-id="sds"><span><span class="check-title">I have a current Safety Data Sheet (SDS) for every fragrance oil and colourant</span><span class="check-why">The SDS lists the hazardous ingredients your classification is based on, plus the flash point. HSE NI says the information to classify a candle "should be available in the SDS provided by the suppliers of fragrances or colourants". Keep them on file.</span></span></label></li>
@@ -204,7 +154,7 @@
 </section>
 
 <section class="check-section" aria-labelledby="cl-s2">
-  <h2 id="cl-s2">On every <em>label</em></h2>
+  <h2 id="cl-s2">On every label</h2>
   <p class="check-intro">These are the GB CLP label elements for a hazardous mixture sold to the public, as listed in <a href="https://www.businesscompanion.info/focus/chemical-safety-of-vapes/gb-clp" target="_blank" rel="noopener">Business Companion's GB CLP guidance</a>.</p>
   <ul class="checklist">
     <li><label class="check"><input type="checkbox" data-id="name"><span><span class="check-title">Product name (the product identifier)</span><span class="check-why">The same name you sell it under, so a customer or Trading Standards officer can match the label to the product.</span></span></label></li>
@@ -221,7 +171,7 @@
 </section>
 
 <section class="check-section" aria-labelledby="cl-s3">
-  <h2 id="cl-s3">Label <em>format</em></h2>
+  <h2 id="cl-s3">Label format</h2>
   <ul class="checklist">
     <li><label class="check"><input type="checkbox" data-id="readable"><span><span class="check-title">The label reads horizontally when the pack is set down normally</span><span class="check-why">HSE NI: the label "must be easily readable horizontally when the package is set down normally".</span></span></label></li>
     <li><label class="check"><input type="checkbox" data-id="affixed"><span><span class="check-title">It's firmly stuck on, and the print won't rub off or smudge with wax or oil</span><span class="check-why">Test a label on a clamshell that has sat on a warm shelf. Fragrance oil can lift some sticker adhesives and make inkjet print run.</span></span></label></li>
@@ -230,7 +180,7 @@
 </section>
 
 <section class="check-section" aria-labelledby="cl-s4">
-  <h2 id="cl-s4">Safe use and <em>records</em></h2>
+  <h2 id="cl-s4">Safe use and records</h2>
   <ul class="checklist">
     <li><label class="check"><input type="checkbox" data-id="warnings"><span><span class="check-title">Safe-use warnings are on the pack or insert</span><span class="check-why">For example: never leave a lit warmer unattended; keep away from children, pets and things that can catch fire; use on a heat-resistant surface. Candles have a specific warning-label standard (BS EN 15494), and Business Companion lists it among the standards that apply to candles.</span></span></label></li>
     <li><label class="check"><input type="checkbox" data-id="records"><span><span class="check-title">I keep records of each batch: oil, supplier, load and date</span><span class="check-why">If a customer reports a problem, you can find which oil and SDS apply. The <a href="wax-melt-batch-log.html">batch log</a> does this for you.</span></span></label></li>
@@ -240,7 +190,7 @@
 </section>
 
 <section class="check-section" aria-labelledby="cl-s5">
-  <h2 id="cl-s5">If you post to Northern Ireland <em>or the EU</em></h2>
+  <h2 id="cl-s5">If you post to Northern Ireland or the EU</h2>
   <p class="check-intro">Skip this section if you only sell in England, Scotland and Wales.</p>
   <ul class="checklist">
     <li><label class="check"><input type="checkbox" data-id="ni" data-optional="1"><span><span class="check-title">For Northern Ireland: a UFI on the label and a poison centre notification, if the melt is classified as hazardous</span><span class="check-why">Northern Ireland follows EU CLP. <a href="https://www.gov.uk/guidance/submitting-chemicals-information-to-the-national-poisons-information-service" target="_blank" rel="noopener">GOV.UK guidance</a> says that for hazardous mixtures placed on the NI market, submitting information is required and "you must also include a UFI … on the label or packaging". In Great Britain neither is required.</span></span></label></li>
@@ -251,7 +201,7 @@
 </form>
 
 <div class="after-list">
-<h2>Frequently asked <em>questions</em></h2>
+<h2>Frequently asked questions</h2>
 <dl class="faq">
   <dt>Do I need a CLP label on wax melts if I only sell at craft fairs?</dt>
   <dd><p>Yes. CLP applies whenever you supply a hazardous mixture to the public, whether that's online, at a fair or to friends for money. Scented wax melts usually need at least an allergen statement, and often pictograms and hazard statements, depending on the fragrance oil and how much you use.</p></dd>
@@ -273,33 +223,62 @@
 </ul>
 <p><em>Last checked: 7 October 2026.</em></p>
 
-
 <a class="wb-callout" href="https://payhip.com/b/MIU9X" target="_blank" rel="noopener">
   <img src="assets/shop/clp-label-templates.jpg" alt="CLP Label Templates cover" width="800" height="600" loading="lazy">
-  <span><span class="wb-callout-label">Ready-made labels</span><span class="wb-callout-title">CLP Label Templates · £6.00</span><span class="wb-callout-text">Editable CLP label layouts for Avery sheets, with a space for every element on this checklist.</span><span class="wb-callout-cta">See it on Payhip →</span></span>
+  <span><span class="wb-callout-label">Ready-made labels</span><span class="wb-callout-title">CLP Label Templates · £6.00</span><span class="wb-callout-text">Editable CLP label layouts for Avery sheets, with a space for every element on this checklist.</span><span class="wb-callout-cta">See it on Payhip</span></span>
 </a>
 
-<h2>Next <em>steps</em></h2>
+<h2>Next steps</h2>
 <div class="guide-nav">
-  <a href="guide-safety.html"><div class="guide-nav-label">Guide →</div><div class="guide-nav-title">CLP &amp; Compliance</div><p class="guide-nav-text">The background to these rules, including selling into the EU.</p></a>
-  <a href="wax-melt-batch-log.html"><div class="guide-nav-label">Tool →</div><div class="guide-nav-title">Batch Log</div><p class="guide-nav-text">Record batch codes, oils and loads for traceability.</p></a>
+  <a href="guide-safety.html"><div class="guide-nav-label">Guide</div><div class="guide-nav-title">CLP and compliance</div><p class="guide-nav-text">The background to these rules, including selling into the EU.</p></a>
+  <a href="wax-melt-batch-log.html"><div class="guide-nav-label">Tool</div><div class="guide-nav-title">Batch log</div><p class="guide-nav-text">Record batch codes, oils and loads for traceability.</p></a>
 </div>
 </div>
+
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">The Wax Biz</div>
-    <ul class="footer-nav">
-      <li><a href="index.html#retailers">Retailers</a></li>
-      <li><a href="index.html#guides">All Guides</a></li>
-      <li><a href="fragrance-load-calculator.html">Tools</a></li>
-      <li><a href="templates.html">Templates Shop</a></li>
-      <li><a href="amazon-picks.html">Amazon Picks</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
-    </ul>
-    <p class="footer-copy">© 2026 The Wax Biz · Amazon links are affiliate links. As an Amazon Associate we earn from qualifying purchases.</p>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">The Wax Biz</div>
+        <p>Supplier prices, free calculators and plain guides for people making and selling wax melts in the UK.</p>
+      </div>
+      <div>
+        <h2>Suppliers</h2>
+        <ul>
+          <li><a href="wax-suppliers-uk.html">Wax prices compared</a></li>
+          <li><a href="index.html#retailers">Supplier directory</a></li>
+          <li><a href="bath-body.html">Bath and body suppliers</a></li>
+          <li><a href="amazon-picks.html">Amazon picks</a></li>
+          <li><a href="mailto:hello@thewaxbiz.co.uk?subject=Supplier%20suggestion">Suggest a supplier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#guides">All guides</a></li>
+          <li><a href="templates.html">Templates shop</a></li>
+          <li><a href="https://clutvi.com/?utm_source=thewaxbiz&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">Clutvi, our sister app</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>As an Amazon Associate we earn from qualifying purchases. Supplier links are for information; check each supplier's terms before you order.</p>
+      <p>© 2026 The Wax Biz. Questions or corrections: <a href="mailto:hello@thewaxbiz.co.uk">hello@thewaxbiz.co.uk</a></p>
+    </div>
   </div>
 </footer>
 

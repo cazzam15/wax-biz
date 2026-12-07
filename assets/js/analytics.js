@@ -58,18 +58,18 @@
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Cookie choice');
     banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;' +
-      'background:#2a2218;color:#faf6ef;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);' +
-      "font:15px/1.45 'Jost',system-ui,sans-serif";
+      'background:#1d2a35;color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);' +
+      "font:15px/1.45 'Schibsted Grotesk',system-ui,sans-serif";
     banner.innerHTML =
-      '<p style="margin:0 0 12px;color:#faf6ef;font-size:15px;line-height:1.45">Can The Wax Biz use Google Analytics cookies to count visits and see which pages ' +
+      '<p style="margin:0 0 12px;color:#fff;font-size:15px;line-height:1.45">Can The Wax Biz use Google Analytics cookies to count visits and see which pages ' +
       'are useful? It\'s optional, and the site works the same if you say no. ' +
       '<a href="/privacy.html#cookies" style="color:inherit;text-decoration:underline">Privacy policy</a></p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
       '<button type="button" data-choice="granted">Accept</button>' +
       '<button type="button" data-choice="denied">Reject</button></div>';
     Array.prototype.forEach.call(banner.querySelectorAll('button'), function (b) {
-      b.style.cssText = 'flex:1;min-width:120px;padding:9px 14px;border-radius:10px;border:1px solid #faf6ef;' +
-        'background:transparent;color:#faf6ef;font:inherit;font-weight:600;cursor:pointer';
+      b.style.cssText = 'flex:1;min-width:120px;padding:9px 14px;border-radius:10px;border:1px solid #fff;' +
+        'background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer';
       b.addEventListener('click', function () {
         var v = b.getAttribute('data-choice');
         setChoice(v);
