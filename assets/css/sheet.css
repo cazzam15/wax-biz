@@ -210,6 +210,8 @@ p{margin:0 0 1rem}
 .comparison-table th,.bd-table th{text-align:left;font-weight:600;color:var(--ink-2);font-size:.875rem;padding:.65rem .75rem .65rem 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
 .comparison-table td,.bd-table td{padding:.75rem .75rem .75rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .comparison-table td a{font-weight:500}
+.comparison-table tbody th{text-align:left;vertical-align:top;font-weight:600;font-size:.9375rem;color:var(--ink);padding:.75rem .75rem .75rem 0;border-bottom:1px solid var(--rule);min-width:7.5rem}
+.comparison-table .sizes{color:var(--ink-2);font-size:.875rem}
 
 /* callouts: tips are panels, warnings are amber */
 .callout{background:var(--panel);border-radius:10px;padding:1.1rem 1.25rem;margin:1.75rem 0}
@@ -344,6 +346,7 @@ p{margin:0 0 1rem}
 .disclaimer a{color:inherit}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0}
 .table-scroll .comparison-table{min-width:56rem}
+.table-scroll .comparison-table.fit{min-width:44rem}
 .checklist{list-style:none;padding:0!important}
 .checklist>li{position:relative;padding-left:2rem}
 ul.checklist>li:not(:has(.check))::before{content:'';position:absolute;left:0;top:.3rem;width:1.1rem;height:1.1rem;border:1.5px solid var(--ink);border-radius:4px}
