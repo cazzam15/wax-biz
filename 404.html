@@ -1,83 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<title>Page Not Found — The Wax Biz</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<title>Page not found: The Wax Biz</title>
 <meta name="robots" content="noindex">
-<link rel="preload" href="/assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css">
-<style>
-  :root {
-    --bg:#faf6ef; --card:#ffffff; --gold:#b8943a; --gold-light:#9a7a2c;
-    --text:#3a3027; --text-dim:#756954;
-    --cream:#2a2218; --cream-dim:#6b5f4d; --border:rgba(184,148,58,0.4);
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background:var(--bg); color:var(--text);
-    font-family:'Jost',sans-serif; font-weight:300;
-    min-height:100vh; display:flex; align-items:center; justify-content:center;
-    text-align:center; padding:2rem;
-  }
-  .wrap { max-width:520px; }
-  .code {
-    font-family:'Cormorant Garamond',serif; font-weight:300;
-    font-size:7rem; line-height:1; color:var(--gold);
-  }
-  h1 {
-    font-family:'Cormorant Garamond',serif; font-weight:400;
-    font-size:2rem; margin:1rem 0 0.75rem; color:var(--gold-light);
-  }
-  p { color:var(--text-dim); font-size:1.05rem; line-height:1.6; margin-bottom:2rem; }
-  a.btn {
-    display:inline-block; text-decoration:none;
-    border:1px solid var(--gold); color:var(--gold);
-    padding:0.75rem 2rem; letter-spacing:0.08em; text-transform:uppercase;
-    font-size:0.85rem; transition:all 0.25s ease;
-  }
-  a.btn:hover { background:var(--gold); color:#2a2218; }
-  nav{text-align:left;position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(250,246,239,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;color:var(--gold-light);letter-spacing:0.08em;text-decoration:none}
-  .nav-links{display:flex;gap:2.5rem;list-style:none}
-  .nav-links a{color:var(--cream-dim);text-decoration:none;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;transition:color 0.3s}
-  .nav-links a:hover,.nav-links a.active{color:var(--gold-light)}
-  @media(max-width:768px){nav{padding:1rem 1.5rem}.nav-links{display:none}}
-</style>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="preload" href="/assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/sheet.css">
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<nav aria-label="Main">
   <a href="/index.html" class="nav-logo">The Wax Biz</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="site-nav">
-    <li><a href="/index.html#retailers">Retailers</a></li>
-    <li><a href="/index.html#guides">Buying Guides</a></li>
+    <li><a href="/wax-suppliers-uk.html">Wax prices</a></li>
+    <li><a href="/index.html#retailers">Suppliers</a></li>
     <li class="nav-sub-wrap">
       <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="tools-menu">Tools</button>
       <div class="nav-sub" id="tools-menu"><ul>
-        <li><a href="/wax-melts-per-kg-calculator.html">Melts Per Kg Calculator</a></li>
-        <li><a href="/fragrance-load-calculator.html">Fragrance Load Calculator</a></li>
-        <li><a href="/wax-melt-pricing-calculator.html">Pricing Calculator</a></li>
-        <li><a href="/wax-melt-batch-log.html">Batch Log</a></li>
-        <li><a href="/wax-melt-clp-label-checklist.html">CLP Label Checklist</a></li>
+        <li><a href="/wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="/fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="/wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="/wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="/wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
       </ul></div>
     </li>
-    <li><a href="/amazon-picks.html">Amazon Picks</a></li>
+    <li><a href="/index.html#guides">Guides</a></li>
+    <li><a href="/templates.html">Templates</a></li>
   </ul>
 </nav>
+</header>
+<main id="main" class="notfound">
   <div class="wrap">
-    <div class="code">404</div>
-    <h1>This wick won't light</h1>
-    <p>The page you're looking for has melted away. Let's get you back to the supplies directory.</p>
-    <a class="btn" href="/">Back to The Wax Biz</a>
+    <h1>We can't find that page</h1>
+    <p>It may have moved, or the link has a typo. The price table, tools and guides are all on the homepage.</p>
+    <div class="actions">
+      <a class="btn btn-ink" href="/index.html">Go to the homepage</a>
+      <a class="btn btn-line" href="/wax-suppliers-uk.html">Compare wax prices</a>
+    </div>
   </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">The Wax Biz</div>
+        <p>Supplier prices, free calculators and plain guides for people making and selling wax melts in the UK.</p>
+      </div>
+      <div>
+        <h2>Suppliers</h2>
+        <ul>
+          <li><a href="/wax-suppliers-uk.html">Wax prices compared</a></li>
+          <li><a href="/index.html#retailers">Supplier directory</a></li>
+          <li><a href="/bath-body.html">Bath and body suppliers</a></li>
+          <li><a href="/amazon-picks.html">Amazon picks</a></li>
+          <li><a href="mailto:hello@thewaxbiz.co.uk?subject=Supplier%20suggestion">Suggest a supplier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+        <li><a href="/wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="/fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="/wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="/wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="/wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="/index.html#guides">All guides</a></li>
+          <li><a href="/templates.html">Templates shop</a></li>
+          <li><a href="https://clutvi.com/?utm_source=thewaxbiz&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">Clutvi, our sister app</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>As an Amazon Associate we earn from qualifying purchases. Supplier links are for information; check each supplier's terms before you order.</p>
+      <p>© 2026 The Wax Biz. Questions or corrections: <a href="mailto:hello@thewaxbiz.co.uk">hello@thewaxbiz.co.uk</a></p>
+    </div>
+  </div>
+</footer>
 <script src="/assets/js/site.js"></script>
 <script defer src="/assets/js/analytics.js"></script>
 </body>

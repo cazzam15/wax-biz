@@ -59,7 +59,7 @@
     banner.setAttribute('aria-label', 'Cookie choice');
     banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;' +
       'background:#1d2a35;color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.25);' +
-      "font:15px/1.45 'Jost',system-ui,sans-serif";
+      "font:15px/1.45 'Schibsted Grotesk',system-ui,sans-serif";
     banner.innerHTML =
       '<p style="margin:0 0 12px;color:#fff;font-size:15px;line-height:1.45">Can The Wax Biz use Google Analytics cookies to count visits and see which pages ' +
       'are useful? It\'s optional, and the site works the same if you say no. ' +

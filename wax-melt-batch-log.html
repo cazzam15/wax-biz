@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,74 +23,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Wax Biz — UK candle &amp; wax melt supplies directory">
 <meta name="twitter:image" content="https://thewaxbiz.co.uk/og-image.png">
-<link rel="preload" href="assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/tools.css">
-<link rel="stylesheet" href="assets/css/site.css">
-<style>
-  /* ── Batch log ── */
-  .article-wrap.wide{max-width:960px}
-  .calc textarea,.calc input[type=text],.calc input[type=date],.calc input[type=search]{width:100%;font:inherit;font-size:1.05rem;font-weight:400;color:var(--cream);background:var(--bg);border:1px solid var(--border-strong);border-radius:0;padding:0.7rem 0.85rem;min-height:48px}
-  .calc textarea{min-height:96px;resize:vertical;line-height:1.5}
-  .calc textarea:focus-visible,.calc input[type=text]:focus-visible,.calc input[type=date]:focus-visible,.calc input[type=search]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .calc fieldset.group{border:none;border-top:1px solid var(--border);padding-top:1.4rem;margin-top:1.6rem;min-width:0}
-  .calc fieldset.group:first-of-type{border-top:none;padding-top:0;margin-top:0}
-  .calc fieldset.group>legend{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:400;color:var(--cream);padding:0;margin-bottom:1rem;float:left;width:100%}
-  .calc fieldset.group>legend+*{clear:both}
-  .opt{text-transform:none;letter-spacing:0;font-weight:300;color:var(--text-dim)}
-  .suffix-row{display:flex;gap:0.6rem;align-items:center}
-  .suffix-row input{flex:1;min-width:0}
-  .suffix-row span{color:var(--cream-dim);white-space:nowrap}
-  .derived{font-size:0.85rem;color:var(--cream-dim);margin:0.4rem 0 0}
-  .btn{font:inherit;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.8rem 1.4rem;min-height:44px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-  .btn:hover{background:var(--gold-light);border-color:var(--gold-light)}
-  .btn.ghost{background:none;color:var(--gold-light);border-color:var(--border-strong)}
-  .btn.ghost:hover{background:var(--bg3)}
-  .btn.danger{background:none;color:var(--error);border-color:var(--error)}
-  .btn.danger.solid{background:var(--error);color:#fff}
-  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .btn.small{padding:0.5rem 0.9rem;font-size:0.68rem;min-height:40px}
-  .actions{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.6rem}
-  .storage-note{font-size:0.82rem;color:var(--cream-dim);line-height:1.6;margin:1.2rem 0 0;padding:0.8rem 1rem;background:var(--bg3);border-left:3px solid var(--gold-dim)}
-  .status{margin-top:1rem;font-size:0.88rem;color:var(--gold-light);font-weight:400;min-height:1.4em}
-  .log-head{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between;margin:3rem 0 1rem}
-  .log-head h2{margin:0}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;margin:0 0 1.2rem}
-  .stat{background:var(--card);border:1px solid var(--border);padding:0.9rem 1rem}
-  .stat dt{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim)}
-  .stat dd{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--cream);line-height:1.2}
-  .log-tools{display:grid;gap:0.8rem;margin-bottom:1.2rem}
-  .log-tools input,.log-tools select{width:100%;font:inherit;font-size:1rem;color:var(--cream);background:var(--card);border:1px solid var(--border-strong);border-radius:0;padding:0.65rem 0.85rem;min-height:46px}
-  .log-tools input:focus-visible,.log-tools select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .batch-list{list-style:none;padding:0;margin:0;display:grid;gap:1rem}
-  .batch{background:var(--card);border:1px solid var(--border);padding:1.2rem 1.3rem}
-  .batch-top{display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:baseline;justify-content:space-between}
-  .batch h3{margin:0;font-size:1.45rem}
-  .batch-code{font-size:0.75rem;letter-spacing:0.12em;color:var(--text-dim);text-transform:uppercase}
-  .chip{display:inline-block;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.2rem 0.55rem;border:1px solid var(--gold-dim);color:var(--gold-light);margin-top:0.4rem}
-  .chip.curing{border-color:var(--warn);color:var(--warn)}
-  .batch dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.5rem 1rem;margin:0.9rem 0 0}
-  .batch dl dt{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-dim)}
-  .batch dl dd{font-size:0.92rem;color:var(--cream);overflow-wrap:anywhere}
-  .batch .notes{font-size:0.88rem;margin:0.8rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-  .batch-actions{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;align-items:center}
-  .confirm-text{font-size:0.85rem;color:var(--error);font-weight:400}
-  .empty{background:var(--bg3);border:1px dashed var(--border-strong);padding:2rem;text-align:center;color:var(--cream-dim)}
-  .backup{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.5rem}
-  .file-label{position:relative;overflow:hidden}
-  .file-label input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
-  .file-label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
-  @media(min-width:600px){.log-tools{grid-template-columns:2fr 1fr}.batch dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  @media print{
-    nav,.page-hero,.breadcrumb,.lead,#bl-form,.log-tools,.batch-actions,.backup,.after-log,footer,.storage-note,#bl-print{display:none!important}
-    body{background:#fff}
-    body::before{display:none}
-    .article-wrap,.article-wrap.wide{max-width:none;padding:0}
-    .batch{break-inside:avoid;border-color:#999}
-    .log-head{margin-top:0}
-  }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -159,42 +91,41 @@
   ]
 }
 </script>
+<link rel="preload" href="assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/sheet.css">
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<nav aria-label="Main">
   <a href="index.html" class="nav-logo">The Wax Biz</a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="site-nav">
-    <li><a href="index.html#retailers">Retailers</a></li>
-    <li><a href="index.html#guides">Buying Guides</a></li>
+    <li><a href="wax-suppliers-uk.html">Wax prices</a></li>
+    <li><a href="index.html#retailers">Suppliers</a></li>
     <li class="nav-sub-wrap">
       <button type="button" class="nav-sub-toggle active" aria-expanded="false" aria-controls="tools-menu">Tools</button>
       <div class="nav-sub" id="tools-menu"><ul>
-        <li><a href="wax-melts-per-kg-calculator.html">Melts Per Kg Calculator</a></li>
-        <li><a href="fragrance-load-calculator.html">Fragrance Load Calculator</a></li>
-        <li><a href="wax-melt-pricing-calculator.html">Pricing Calculator</a></li>
-        <li><a href="wax-melt-batch-log.html" aria-current="page">Batch Log</a></li>
-        <li><a href="wax-melt-clp-label-checklist.html">CLP Label Checklist</a></li>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html" aria-current="page">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
       </ul></div>
     </li>
+    <li><a href="index.html#guides">Guides</a></li>
     <li><a href="templates.html">Templates</a></li>
-    <li><a href="amazon-picks.html">Amazon Picks</a></li>
   </ul>
 </nav>
-<div class="page-hero">
-  <span class="section-label">✦ Free Tool ✦</span>
-  <h1 class="page-title">Wax Melt <em>Batch Log</em></h1>
-  <p class="page-sub">Record every batch, find your best recipes again, and trace any problem back to its batch.</p>
-  <div class="divider"></div>
-</div>
-<main class="article-wrap wide">
-  <div class="breadcrumb">
-    <a href="index.html">Home</a>
-    <span>/</span>
-    <span>Tools</span>
-    <span>/</span>
-    <span>Batch Log</span>
+</header>
+<div class="page-band t-tools">
+  <div class="wrap">
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li><a href="index.html#tools">Tools</a></li></ol>
+    <h1>Wax melt batch log</h1>
+    <p class="stand">Record every batch, find your best recipes again, and trace any problem back to its batch.</p>
   </div>
+</div>
+<main id="main" class="article t-tools wide">
 
 <p class="lead">Log what went into each batch: wax, fragrance, load, temperatures and how many you made. You can search past batches, reuse a recipe in one click and export everything to a spreadsheet. Your log is saved in this browser and never leaves your device.</p>
 
@@ -277,7 +208,7 @@
   </fieldset>
 
   <fieldset class="group">
-    <legend>Results <span class="opt" style="font-family:'Jost',sans-serif;font-size:0.8rem">(fill in after testing)</span></legend>
+    <legend>Results <span class="opt">(fill in after testing)</span></legend>
     <div class="calc-grid">
       <div class="field">
         <label for="bl-cold">Cold throw</label>
@@ -304,7 +235,7 @@
 </form>
 
 <div class="log-head">
-  <h2>Your <em>batches</em></h2>
+  <h2>Your batches</h2>
   <button type="button" class="btn ghost small" id="bl-print">Print log</button>
 </div>
 <dl class="stats">
@@ -338,7 +269,7 @@
 <noscript><p class="field-hint">The batch log needs JavaScript.</p></noscript>
 
 <div class="after-log">
-<h2>Why keep a <em>batch log</em></h2>
+<h2>Why keep a batch log</h2>
 <p>If a customer reports a problem, such as a reaction, a weak scent or oil on the surface, a batch code on the label tells you exactly which wax, oil and load went into that melt, and which supplier's Safety Data Sheet applies. Without one, you are guessing which batch it came from.</p>
 <p>A log also makes your good results repeatable. When a scent throws well, you can see the load, temperatures and cure time that produced it, and use "Make again" to start the next batch with the same recipe. When something goes wrong, the notes help you spot the pattern, whether it's frosting at a certain pour temperature or sinkholes in one mould.</p>
 
@@ -351,7 +282,7 @@
   <li><strong>Throw ratings and notes</strong>: fill these in after testing, so the next batch is better.</li>
 </ul>
 
-<h2>Frequently asked <em>questions</em></h2>
+<h2>Frequently asked questions</h2>
 <dl class="faq">
   <dt>Where is my batch log saved?</dt>
   <dd><p>In your browser on this device only. Nothing is sent to The Wax Biz or anyone else. That also means clearing your browser data, or switching to another phone or computer, will not bring it with you, so download a backup regularly and restore it on the new device.</p></dd>
@@ -361,34 +292,63 @@
   <dd><p>Most makers cure soy and coconut blends for at least 48 hours and often one to two weeks for the best scent throw. Paraffin needs less. The log uses 7 days by default and shows when each batch is ready, but test your own wax and oils.</p></dd>
 </dl>
 
-
 <a class="wb-callout" href="https://payhip.com/b/VfzlO" target="_blank" rel="noopener">
   <img src="assets/shop/batch-log-recipe-book.jpg" alt="Batch Log &amp; Recipe Book cover" width="800" height="600" loading="lazy">
-  <span><span class="wb-callout-label">Prefer a spreadsheet?</span><span class="wb-callout-title">Batch Log &amp; Recipe Book · £6.00</span><span class="wb-callout-text">Recipe cards that scale to any batch size, scent testing and full SDS and CLP traceability.</span><span class="wb-callout-cta">See it on Payhip →</span></span>
+  <span><span class="wb-callout-label">Prefer a spreadsheet?</span><span class="wb-callout-title">Batch Log &amp; Recipe Book · £6.00</span><span class="wb-callout-text">Recipe cards that scale to any batch size, scent testing and full SDS and CLP traceability.</span><span class="wb-callout-cta">See it on Payhip</span></span>
 </a>
 
-<h2>Next <em>steps</em></h2>
+<h2>Next steps</h2>
 <div class="guide-nav">
-  <a href="wax-melts-per-kg-calculator.html"><div class="guide-nav-label">Tool →</div><div class="guide-nav-title">Melts Per Kg Calculator</div><p class="guide-nav-text">Plan how much wax you need for your next batch.</p></a>
-  <a href="wax-melt-pricing-calculator.html"><div class="guide-nav-label">Tool →</div><div class="guide-nav-title">Wax Melt Pricing Calculator</div><p class="guide-nav-text">Turn a batch into a cost per melt and a selling price.</p></a>
-  <a href="guide-troubleshooting.html"><div class="guide-nav-label">Guide →</div><div class="guide-nav-title">Troubleshooting</div><p class="guide-nav-text">Fix frosting, sinkholes, sweating and weak throw.</p></a>
+  <a href="wax-melts-per-kg-calculator.html"><div class="guide-nav-label">Tool</div><div class="guide-nav-title">Melts per kg calculator</div><p class="guide-nav-text">Plan how much wax you need for your next batch.</p></a>
+  <a href="wax-melt-pricing-calculator.html"><div class="guide-nav-label">Tool</div><div class="guide-nav-title">Wax melt pricing calculator</div><p class="guide-nav-text">Turn a batch into a cost per melt and a selling price.</p></a>
+  <a href="guide-troubleshooting.html"><div class="guide-nav-label">Guide</div><div class="guide-nav-title">Troubleshooting</div><p class="guide-nav-text">Fix frosting, sinkholes, sweating and weak throw.</p></a>
 </div>
 </div>
+
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">The Wax Biz</div>
-    <ul class="footer-nav">
-      <li><a href="index.html#retailers">Retailers</a></li>
-      <li><a href="index.html#guides">All Guides</a></li>
-      <li><a href="fragrance-load-calculator.html">Tools</a></li>
-      <li><a href="templates.html">Templates Shop</a></li>
-      <li><a href="amazon-picks.html">Amazon Picks</a></li>
-      <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
-    </ul>
-    <p class="footer-copy">© 2026 The Wax Biz · Amazon links are affiliate links. As an Amazon Associate we earn from qualifying purchases.</p>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <div class="foot-brand">The Wax Biz</div>
+        <p>Supplier prices, free calculators and plain guides for people making and selling wax melts in the UK.</p>
+      </div>
+      <div>
+        <h2>Suppliers</h2>
+        <ul>
+          <li><a href="wax-suppliers-uk.html">Wax prices compared</a></li>
+          <li><a href="index.html#retailers">Supplier directory</a></li>
+          <li><a href="bath-body.html">Bath and body suppliers</a></li>
+          <li><a href="amazon-picks.html">Amazon picks</a></li>
+          <li><a href="mailto:hello@thewaxbiz.co.uk?subject=Supplier%20suggestion">Suggest a supplier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+        <li><a href="wax-melts-per-kg-calculator.html">Melts per kg calculator</a></li>
+        <li><a href="fragrance-load-calculator.html">Fragrance load calculator</a></li>
+        <li><a href="wax-melt-pricing-calculator.html">Pricing calculator</a></li>
+        <li><a href="wax-melt-batch-log.html">Batch log</a></li>
+        <li><a href="wax-melt-clp-label-checklist.html">CLP label checklist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="index.html#guides">All guides</a></li>
+          <li><a href="templates.html">Templates shop</a></li>
+          <li><a href="https://clutvi.com/?utm_source=thewaxbiz&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">Clutvi, our sister app</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="privacy.html#cookies" data-cookie-settings>Cookie settings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-small">
+      <p>As an Amazon Associate we earn from qualifying purchases. Supplier links are for information; check each supplier's terms before you order.</p>
+      <p>© 2026 The Wax Biz. Questions or corrections: <a href="mailto:hello@thewaxbiz.co.uk">hello@thewaxbiz.co.uk</a></p>
+    </div>
   </div>
 </footer>
 
