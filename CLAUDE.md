@@ -7,7 +7,7 @@ https://thewaxbiz.co.uk is a UK supplier directory, guides and free tools for wa
 - **Pushing to `main` is live** in about a minute. Work on a branch and open a pull request; Caroline merges.
 - **Real prices only.** Supplier prices in `wax-suppliers-uk.html` come from the supplier's own site on the day you check, with the date shown. The monthly price recheck (on the 1st) keeps an evidence file of source URLs.
 - **Safety and legal facts must be exact.** CLP labelling, GPSR and insurance guidance must match current UK law. In GB no UFI is needed and NPIS notification is voluntary; Northern Ireland follows EU CLP, where both are mandatory. Check the source before changing any of it.
-- **Affiliate links** use Amazon tag `cazza09-21` with `rel="noopener sponsored"`, and pages with them show the affiliate notice.
+- **Affiliate links** use Amazon tag `carobuilds04-21` with `rel="noopener sponsored"`, and pages with them show the affiliate notice.
 - The canonical host is the bare domain `thewaxbiz.co.uk`; `www` redirects to it.
 
 ## Working on the site
